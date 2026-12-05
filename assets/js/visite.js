@@ -96,6 +96,18 @@ const STATIONS = [
         link: ['Le corps professoral', 'corps-professoral.html'],
     },
     {
+        id: 'chapelle', kicker: 'Foi et vie communautaire', title: 'La chapelle de l\'UPL',
+        media: { image: 'chapelle', aspect: 1600 / 800, arc: 132 },
+        panels: [{ image: 'chapelle-accueil', aspect: 1, side: -1.75 }, { image: 'chapelle-etudiants', aspect: 1, side: 1.75 }],
+        text: "Au cœur du campus, la chapelle accueille les cultes, les journées d'accueil des nouveaux étudiants et les grandes conférences. Le 2 novembre 2026, l'UPL y a reçu les nouveaux étudiants des programmes de Master.",
+        facts: [['Vérité', 'et Liberté'], ['Octobre Rose', 'conférence sur le campus']],
+        pins: [
+            { u: .51, v: .08, label: 'Le sceau de l\'UPL', text: "La devise de l'université, « Vérité et Liberté », est inscrite sur le sceau au fronton de la chapelle." },
+            { u: .52, v: .66, label: 'Octobre Rose', text: "Le 31 octobre 2026, la chapelle a accueilli une conférence de sensibilisation sur le cancer du sein : « Sensibiliser, prévenir, agir »." },
+        ],
+        link: ['La vie étudiante', 'vie-etudiante.html'],
+    },
+    {
         id: 'studio', kicker: 'Faculté des Sciences de l\'Information et Communication', title: 'Le studio',
         media: { video: 'studio-sic', aspect: 1024 / 576, arc: 150 },
         panels: [{ image: 'sic-camera', aspect: 1024 / 495, side: -1.75 }, { image: 'sic-montage', aspect: 1024 / 495, side: 1.75 }],
@@ -135,8 +147,11 @@ const STATIONS = [
             { image: 'grad-fier', aspect: 576 / 1024, name: 'Fierté', sub: 'Un diplômé avec la rosette de l\'UPL.' },
             { image: 'drone-monument', aspect: 1024 / 576, name: 'Le monument', sub: 'Le monument au centre de la cour, entouré des drapeaux.' },
             { image: 'grad-cortege', aspect: 576 / 1024, name: 'Le cortège', sub: 'Les diplômés défilent dans la cour pavée.' },
+            { image: 'atelier-pratique', aspect: 640 / 360, name: 'Travaux pratiques', sub: 'Des étudiants découvrent le matériel de sécurité électronique en atelier.' },
+            { image: 'etudiantes-joie', aspect: 1, name: "Journée d'accueil", sub: "La joie des nouvelles étudiantes, à la chapelle de l'UPL." },
+            { image: 'partenariat', aspect: 640 / 360, name: 'Partenariats', sub: "Les autorités de l'UPL reçoivent une délégation partenaire." },
         ],
-        text: "Tournez-vous : treize scènes réelles de la vie à l'UPL vous entourent. Cliquez sur une image pour en savoir plus.",
+        text: "Tournez-vous : seize scènes réelles de la vie à l'UPL vous entourent. Cliquez sur une image pour en savoir plus.",
         facts: [['2500+', 'étudiants'], ['8', 'facultés']],
         link: ['La vie étudiante', 'vie-etudiante.html'],
     },
@@ -388,7 +403,7 @@ async function buildRoom(i) {
     if (s.ring) {
         const n = s.ring.length;
         const mixed = s.ring.some(f => f.aspect);
-        const radius = mixed ? 7.2 : 6.6;
+        const radius = mixed ? Math.max(7.2, n * 3.25 / (Math.PI * 2)) : 6.6;
         const textures = await Promise.all(s.ring.map(f => loadTexture(f.image)));
         s.ring.forEach((f, k) => {
             const a = (k / n) * Math.PI * 2;
