@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Événements - UPL - Université Protestante de Lubumbashi</title>
+    <meta name="description"
+        content="Restez informé des événements à venir à l'Université Protestante de Lubumbashi : conférences, cérémonies, ateliers et activités étudiantes.">
+    <meta name="keywords" content="événements UPL, calendrier académique, conférences Lubumbashi, vie de campus, RDC">
+    <link rel="icon" type="image/png" href="https://upl-univ.ac/assets/img/ui/logo.png">
+    <link rel="apple-touch-icon" href="https://upl-univ.ac/assets/img/ui/logo.png">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://upl-univ.ac/pages/evenements.html">
+    <meta property="og:title" content="Événements - UPL">
+    <meta property="og:description"
+        content="Découvrez le calendrier des événements de l'Université Protestante de Lubumbashi.">
+    <meta property="og:image" content="https://upl-univ.ac/images/og-image.jpg">
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Événements - UPL">
+    <meta property="twitter:description" content="Calendrier des événements et activités à l'UPL.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <script src="../assets/js/api-client.js?v=4"></script>
+    <script src="../assets/js/security.js"></script>
+    <link rel="stylesheet" href="../assets/css/upl-3d.css?v=6">
+</head>
+
+<body class="bg-white" data-page="evenements">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-upl focus:text-white focus:rounded-md">Aller au contenu principal</a>
+    <nav id="main-nav" class="fixed top-0 w-full z-50 py-4 md:py-5 px-4 md:px-10 text-white" role="navigation" aria-label="Navigation principale">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-6">
+            <!-- Logo + marque -->
+            <a href="../index.html" class="flex items-center space-x-3 logo-container" aria-label="Retour à l'accueil">
+                <img src="https://upl-univ.ac/assets/img/ui/logo.png" alt="Logo UPL - Université Protestante de Lubumbashi" class="h-10 md:h-11 w-auto">
+                <span class="text-2xl md:text-3xl font-semibold tracking-tight">UPL</span>
+            </a>
+            <!-- Liens principaux -->
+            <div class="hidden lg:flex items-center space-x-10 text-sm font-medium ml-6 xl:ml-10">
+                <a href="../index.html" class="nav-item">Accueil</a>
+                <a href="a-propos.html" class="nav-item">À propos</a>
+                <a href="programmes.html" class="nav-item">Programmes</a>
+                <a href="admissions.html" class="nav-item">Admissions</a>
+                <a href="frais.html" class="nav-item">Frais</a>
+                <a href="bibliotheque.html" class="nav-item">Bibliothèque</a>
+                <a href="publications.html" class="nav-item">Publications</a>
+            </div>
+            <!-- Actions à droite -->
+            <div class="flex items-center space-x-3 md:space-x-4 ml-4 md:ml-6">
+                <!-- Sélecteur de langue -->
+                <div class="hidden sm:flex items-center">
+                    <select id="lang-selector" class="lang-selector px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-white/50" aria-label="Sélectionner la langue">
+                        <option value="fr" selected>FR</option>
+                        <option value="en">EN</option>
+                        <option value="ko">KO</option>
+                    </select>
+                </div>
+                <!-- Boutons d'action -->
+                <div class="hidden md:flex action-buttons">
+                    <a href="https://admission.upl-univ.ac" target="_blank" rel="noopener noreferrer" class="action-btn px-3 py-2 text-xs font-semibold uppercase tracking-wide">
+                        Admissions 2026
+                    </a>
+                    <a href="portail.html" class="action-btn px-3 py-2 text-xs font-semibold uppercase tracking-wide bg-white text-upl border-white">
+                        Portail
+                    </a>
+                </div>
+                <!-- Menu mobile -->
+                <button id="mobile-menu-btn" class="lg:hidden text-2xl" aria-label="Menu mobile" aria-expanded="false">☰</button>
+            </div>
+        </div>
+        <!-- Menu mobile -->
+        <div id="mobile-menu" class="hidden lg:hidden fixed inset-0 w-full h-full bg-upl z-50 pt-20">
+            <div class="flex flex-col space-y-6 p-6 h-full">
+                <div class="flex items-center space-x-3 pb-4 border-b border-white/20 mb-4">
+                    <img src="https://upl-univ.ac/assets/img/ui/logo.png" alt="Logo UPL" class="h-12 w-auto">
+                    <span class="text-2xl font-semibold text-white">UPL</span>
+                </div>
+                <a href="../index.html" class="mobile-nav-item text-white text-lg font-medium hover:text-gray-200 transition py-3">Accueil</a>
+                <a href="a-propos.html" class="mobile-nav-item text-white text-lg font-medium hover:text-gray-200 transition py-3">À propos</a>
+                <a href="programmes.html" class="mobile-nav-item text-white text-lg font-medium hover:text-gray-200 transition py-3">Programmes</a>
+                <a href="admissions.html" class="mobile-nav-item text-white text-lg font-medium hover:text-gray-200 transition py-3">Admissions</a>
+                <a href="frais.html" class="mobile-nav-item text-white text-lg font-medium hover:text-gray-200 transition py-3">Frais</a>
+                <a href="bibliotheque.html" class="mobile-nav-item text-white text-lg font-medium hover:text-gray-200 transition py-3">Bibliothèque</a>
+                <a href="publications.html" class="mobile-nav-item text-white text-lg font-medium hover:text-gray-200 transition py-3">Publications</a>
+                <div class="pt-4 space-y-3">
+                    <a href="https://admission.upl-univ.ac" target="_blank" rel="noopener noreferrer" class="block text-center text-white text-base font-medium px-4 py-2 bg-white/10 border border-white/30 hover:bg-white/20">Admissions 2026</a>
+                    <a href="portail.html" class="block text-center text-white text-base font-medium px-4 py-2 bg-white/20 border border-white/30 hover:bg-white/30">Portail</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main id="main-content">
+    <!-- Hero Section -->
+    <section class="page-hero relative min-h-[55vh] flex items-center justify-center overflow-hidden pt-24 md:pt-28" data-nav-color="transparent">
+        <div class="absolute inset-0 bg-upl" aria-hidden="true"></div>
+        <div class="relative z-10 text-center text-white px-4">
+            <h1 class="text-3xl md:text-4xl lg:text-5xl font-semibold mb-3 tracking-tight">Événements</h1>
+            <p class="text-lg md:text-xl text-gray-100 max-w-2xl mx-auto">Vivez l'université au rythme de ses conférences et activités</p>
+        </div>
+    </section>
+
+    <!-- Filtres et Recherche -->
+    <section class="py-16 md:py-20 bg-gray-50 border-b border-gray-200" data-nav-color="white">
+        <div class="max-w-7xl mx-auto px-4 md:px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div id="events-filters" class="flex flex-wrap justify-center gap-3" role="group" aria-label="Filtrer les événements">
+                    <button type="button" aria-pressed="true"
+                        class="bg-upl text-white px-6 py-2 rounded-full text-sm font-semibold shadow-md">Tous</button>
+                    <button type="button" aria-pressed="false"
+                        class="bg-white text-gray-700 px-6 py-2 rounded-full text-sm font-semibold border border-gray-200 hover:border-upl transition shadow-sm">Conférences</button>
+                    <button type="button" aria-pressed="false"
+                        class="bg-white text-gray-700 px-6 py-2 rounded-full text-sm font-semibold border border-gray-200 hover:border-upl transition shadow-sm">Ateliers</button>
+                    <button type="button" aria-pressed="false"
+                        class="bg-white text-gray-700 px-6 py-2 rounded-full text-sm font-semibold border border-gray-200 hover:border-upl transition shadow-sm">Sports</button>
+                    <button type="button" aria-pressed="false"
+                        class="bg-white text-gray-700 px-6 py-2 rounded-full text-sm font-semibold border border-gray-200 hover:border-upl transition shadow-sm">Culture</button>
+                </div>
+                <div class="relative w-full md:w-auto">
+                    <input id="events-search" type="search" aria-label="Rechercher un événement" placeholder="Rechercher un événement..."
+                        class="w-full md:w-64 pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-upl focus:border-transparent outline-none transition">
+                    <svg class="w-5 h-5 text-gray-400 absolute left-3 top-2.5" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Liste des événements -->
+    <section id="webdiffusions" class="py-16 md:py-20 bg-white" data-nav-color="white">
+        <div class="max-w-7xl mx-auto px-4 md:px-6">
+            <h2 class="text-3xl font-light text-gray-900 mb-12 tracking-tight flex items-center">
+                <span
+                    class="w-8 h-8 bg-upl text-white rounded-lg flex items-center justify-center mr-4 text-sm font-bold">!</span>
+                À ne pas manquer
+            </h2>
+
+            <div id="events-container" class="space-y-8">
+                <!-- Les événements seront chargés ici -->
+                <div class="p-20 text-center text-gray-400">
+                    <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-upl mx-auto mb-4"></div>
+                    Chargement des événements...
+                </div>
+            </div>
+
+            <div class="mt-16 text-center">
+                <button id="events-past-toggle" type="button"
+                    class="bg-white border-2 border-gray-900 text-gray-900 px-10 py-3 rounded-lg font-bold hover:bg-gray-900 hover:text-white transition-all shadow-lg">Voir
+                    les événements passés</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Calendrier Académique -->
+    <section class="py-16 md:py-24 bg-upl text-white overflow-hidden relative" data-nav-color="dark">
+        <div class="max-w-7xl mx-auto px-4 md:px-6 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl md:text-5xl font-light mb-8 tracking-tight">Calendrier Académique</h2>
+                    <p class="text-lg text-gray-100 mb-8 max-w-lg leading-relaxed">
+                        Demandez le calendrier complet de l'année 2025-2026 pour ne manquer aucune date importante :
+                        rentrée, examens et vacances.
+                    </p>
+                    <a href="mailto:info@upl-univ.ac?subject=Calendrier%20acad%C3%A9mique%202025-2026"
+                        class="inline-flex items-center bg-white text-upl px-8 py-4 rounded-xl font-bold hover:bg-gray-100 transition shadow-xl group">
+                        <svg class="w-6 h-6 mr-3 group-hover:translate-y-1 transition-transform" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 16v1a2 2 0 002 2h12a2 2 0 002-2v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                        Demander le calendrier par email
+                    </a>
+                </div>
+                <div class="hidden lg:block">
+                    <div
+                        class="bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20 transform rotate-3 hover:rotate-0 transition-transform duration-700">
+                        <div class="space-y-6">
+                            <div class="flex justify-between items-center border-b border-white/10 pb-4">
+                                <div>
+                                    <span class="block text-xs uppercase font-bold text-gray-300">Session 1</span>
+                                    <span class="text-lg font-bold">Examens Mi-Parcours</span>
+                                </div>
+                                <span class="bg-white/20 px-3 py-1 rounded text-sm">15-20 Mars</span>
+                            </div>
+                            <div class="flex justify-between items-center border-b border-white/10 pb-4">
+                                <div>
+                                    <span class="block text-xs uppercase font-bold text-gray-300">Congés</span>
+                                    <span class="text-lg font-bold">Vacances de Pâques</span>
+                                </div>
+                                <span class="bg-white/20 px-3 py-1 rounded text-sm">1-15 Avril</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <span class="block text-xs uppercase font-bold text-gray-300">Clôture</span>
+                                    <span class="text-lg font-bold">Fin des cours</span>
+                                </div>
+                                <span class="bg-white/20 px-3 py-1 rounded text-sm">30 Juin</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Décoration fond -->
+        <div class="absolute -right-20 -bottom-20 w-96 h-96 bg-white/5 rounded-full"></div>
+        <div class="absolute -left-20 -top-20 w-64 h-64 bg-white/5 rounded-full"></div>
+    </section>
+
+    </main>
+    <footer id="footer" class="bg-white text-gray-900 border-t border-gray-100" data-nav-color="white">
+        <!-- Section principale blanche -->
+        <div class="max-w-7xl mx-auto px-4 md:px-6 py-12 md:py-16">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12">
+                <!-- Colonne gauche - Contact -->
+                <div class="lg:col-span-4">
+                    <div class="flex items-start mb-4">
+                        <svg class="w-5 h-5 text-amber-600 mr-2 mt-1 flex-shrink-0" fill="currentColor"
+                            viewBox="0 0 20 20">
+                            <path fill-rule="evenodd"
+                                d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
+                                clip-rule="evenodd" />
+                        </svg>
+                        <div>
+                            <h4 class="font-bold text-lg md:text-xl mb-2">Université Protestante de Lubumbashi</h4>
+                            <p class="text-sm md:text-base text-gray-700 mb-2">2179, Av. 30 Juin Coin Kimbangu</p>
+                            <p class="text-sm md:text-base text-gray-700 mb-4">C/Lubumbashi, Haut-Katanga, RDC</p>
+                            <p class="text-sm md:text-base text-gray-700 mb-2">Téléphone: <a href="tel:+243999804055"
+                                    class="hover:underline">+243 99 980 4055</a></p>
+                            <p class="text-sm md:text-base text-gray-700">Email: <a href="mailto:info@upl-univ.ac"
+                                    class="hover:underline">info@upl-univ.ac</a></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Colonnes de liens -->
+                <div class="lg:col-span-6 grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+                    <div>
+                        <h5 class="font-bold text-sm md:text-base mb-3">UPL Login</h5>
+                        <ul class="text-xs md:text-sm space-y-2 text-gray-700">
+                            <li><a href="https://etudiant.upl-univ.ac/login" target="_blank" rel="noopener noreferrer"
+                                    class="hover:underline">Espace étudiant</a></li>
+                            <li><a href="https://enseignant.upl-univ.ac/login" target="_blank" rel="noopener noreferrer"
+                                    class="hover:underline">Enseignant</a></li>
+                            <li><a href="https://etudiant.upl-univ.ac/login" target="_blank" rel="noopener noreferrer"
+                                    class="hover:underline">Administration</a></li>
+                            <li><a href="portail.html" class="hover:underline">Portail décanat</a></li>
+                            <li><a href="https://upl-univ.ac/webmail/" target="_blank" rel="noopener noreferrer"
+                                    class="hover:underline">Webmail</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h5 class="font-bold text-sm md:text-base mb-3">Admissions</h5>
+                        <ul class="text-xs md:text-sm space-y-2 text-gray-700">
+                            <li><a href="admissions.html" class="hover:underline">Orientation & Inscription</a></li>
+                            <li><a href="frais.html" class="hover:underline">Frais de scolarité</a></li>
+                            <li><a href="admissions.html" class="hover:underline">Documents</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h5 class="font-bold text-sm md:text-base mb-3">À propos</h5>
+                        <ul class="text-xs md:text-sm space-y-2 text-gray-700">
+                            <li><a href="a-propos.html" class="hover:underline">Notre Histoire</a></li>
+                            <li><a href="a-propos.html" class="hover:underline">Comité de gestion</a></li>
+                            <li><a href="a-propos.html" class="hover:underline">Infrastructures</a></li>
+                            <li><a href="bibliotheque.html" class="hover:underline">Bibliothèque</a></li>
+                            <li><a href="publications.html" class="hover:underline">Publications</a></li>
+                            <li><a href="projets.html" class="hover:underline">Nos Projets</a></li>
+                            <li><a href="evenements.html" class="hover:underline underline font-bold">Événements</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h5 class="font-bold text-sm md:text-base mb-3 text-amber-600">MESURES D'URGENCE</h5>
+                        <p class="text-xs md:text-sm text-gray-700">Composer le <a href="tel:+243999804055"
+                                class="hover:underline">+243 99 980 4055</a></p>
+                    </div>
+                </div>
+
+                <!-- Colonne droite - Réseaux sociaux et logo -->
+                <div class="lg:col-span-2">
+                    <div class="mb-6">
+                        <h5 class="font-bold text-sm md:text-base mb-3">Suivez-nous</h5>
+                        <div class="flex space-x-3 mb-4">
+                            <a href="https://web.facebook.com/OfficielUPL/?_rdc=1&_rdr#" target="_blank"
+                                rel="noopener noreferrer" aria-label="Facebook"
+                                class="w-10 h-10 bg-gray-900 rounded-full flex items-center justify-center text-white hover:bg-blue-600 transition">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                                </svg>
+                            </a>
+                            <a href="https://www.linkedin.com/school/upl-univ/posts/?feedView=all" target="_blank"
+                                rel="noopener noreferrer" aria-label="LinkedIn"
+                                class="w-10 h-10 bg-gray-900 rounded-full flex items-center justify-center text-white hover:bg-blue-700 transition">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                                </svg>
+                            </a>
+                            <a href="https://www.instagram.com/officiel_upl/" target="_blank" rel="noopener noreferrer"
+                                aria-label="Instagram"
+                                class="w-10 h-10 bg-gray-900 rounded-full flex items-center justify-center text-white hover:bg-pink-600 transition">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                                </svg>
+                            </a>
+                        </div>
+                        <a href="contact.html" class="btn-upl inline-block px-6 py-2.5 text-sm">Des questions?</a>
+                    </div>
+                    <div class="mt-6">
+                        <p class="text-sm text-gray-700 mb-2">Ville de Lubumbashi</p>
+                        <div class="flex items-center">
+                            <img src="https://upl-univ.ac/assets/img/ui/logo.png" alt="Logo UPL" class="h-16 w-16 md:h-20 md:w-20">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Barre de footer noire -->
+        <div class="footer-bar py-4 px-4 md:px-6">
+            <div
+                class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-xs md:text-sm space-y-2 md:space-y-0">
+                <div
+                    class="flex flex-col md:flex-row flex-wrap justify-center md:justify-start gap-2 md:gap-4 text-center md:text-left">
+                    <span>© 2026 Université Protestante de Lubumbashi</span>
+                    <span class="hidden md:inline">|</span>
+                    <span>Tous droits réservés</span>
+                    <span class="hidden md:inline">|</span>
+                    <a href="mentions-legales.html" class="hover:underline">Conditions générales d'utilisation</a>
+                    <span class="hidden md:inline">|</span>
+                    <a href="politique-confidentialite.html" class="hover:underline">Confidentialité</a>
+                    <span class="hidden md:inline">|</span>
+                    <a href="mentions-legales.html" class="hover:underline">Mentions légales</a>
+                    <span class="hidden md:inline">|</span>
+                    <a href="sitemap.html" class="hover:underline">Plan du site</a>
+                    <span class="hidden md:inline">|</span>
+                    <span class="text-gray-400">DÉCRET N°06/0106 DU 12 JUIN 2006</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const container = document.getElementById('events-container');
+            const lang = (typeof localStorage !== 'undefined' && localStorage.getItem('preferred-language')) || 'fr';
+            const t = (typeof translations !== 'undefined' && translations[lang] && translations[lang].evenements) ? translations[lang].evenements : { erreurChargement: 'Erreur lors du chargement des événements.', aucunEvenement: 'Aucun événement prévu pour le moment.' };
+
+            async function loadEvents() {
+                try {
+                    var rows = await window.UPLApi.list('evenements');
+                    var data = (rows || []).map(function (event) {
+                        var meta = event.meta || {};
+                        var debut = event.debut_le || event.date || '';
+                        var timeStr = '';
+                        if (debut) {
+                            var dTime = new Date(debut);
+                            if (!isNaN(dTime.getTime())) {
+                                timeStr = dTime.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+                            }
+                        }
+                        return {
+                            title: event.titre || event.title || '',
+                            description: event.description || '',
+                            category: event.type || event.category || 'Événement',
+                            time: meta.time || timeStr,
+                            location: event.lieu || event.location || 'Campus UPL',
+                            image_url: (meta && meta.image_url) || event.image_url || '',
+                            date: debut,
+                        };
+                    });
+
+                    data.forEach(function (ev) {
+                        var ts = ev.date ? new Date(ev.date).getTime() : NaN;
+                        ev.ts = isNaN(ts) ? '' : ts;
+                    });
+                    data.sort(function (a, b) {
+                        var now = Date.now(), pa = a.ts !== '' && a.ts < now, pb = b.ts !== '' && b.ts < now;
+                        if (pa !== pb) return pa ? 1 : -1;
+                        return pa ? b.ts - a.ts : a.ts - b.ts;
+                    });
+
+                    if (data.length === 0) {
+                        container.innerHTML = '<p class="text-center py-10 text-gray-400">' + (t.aucunEvenement || 'Aucun événement prévu pour le moment.') + '</p>';
+                    } else {
+                        var esc = (window.UPLSecurity && window.UPLSecurity.escapeHtml) || function(s){ return s == null ? '' : String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+                        var escAttr = (window.UPLSecurity && window.UPLSecurity.escapeAttr) || function(s){ return s == null ? '' : String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); };
+                        container.innerHTML = data.map(function(event) {
+                            var title = esc(event.title);
+                            var desc = esc(event.description || '');
+                            var category = esc(event.category || 'Événement');
+                            var time = esc(event.time || '');
+                            var location = esc(event.location || 'Campus UPL');
+                            var imgUrl = event.image_url ? escAttr(event.image_url) : 'https://upl-univ.ac/assets/img/content/20250401-_UPL1485-2048x1363.jpg';
+                            var d = event.date ? new Date(event.date) : new Date();
+                            var dayNum = d.getDate();
+                            var monthStr = new Intl.DateTimeFormat('fr-FR', { month: 'short' }).format(d);
+                            return '<div data-ts="' + event.ts + '" data-cat="' + escAttr(event.category) + '" class="group flex flex-col md:flex-row bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 hover:shadow-2xl transition-all duration-300"><div class="md:w-1/3 relative overflow-hidden"><img src="' + imgUrl + '" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="' + escAttr(title) + '"><div class="absolute top-4 left-4 bg-white text-gray-900 p-2 rounded-lg text-center shadow-lg w-16"><span class="block text-xl font-bold">' + dayNum + '</span><span class="block text-xs uppercase font-bold text-upl">' + monthStr + '</span></div></div><div class="md:w-2/3 p-8 flex flex-col justify-between"><div><div class="flex items-center gap-4 mb-4"><span class="bg-blue-100 text-upl px-3 py-1 rounded-full text-xs font-bold uppercase">' + category + '</span><span class="text-gray-500 text-sm flex items-center"><svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>' + time + ' - ' + location + '</span></div><h3 class="text-2xl font-bold text-gray-900 mb-4 group-hover:text-upl transition-colors leading-tight">' + title + '</h3><p class="text-gray-600 mb-6 line-clamp-2">' + desc + '</p></div><div class="flex items-center justify-between border-t border-gray-100 pt-6"><div class="flex -space-x-2"><div class="w-8 h-8 rounded-full border-2 border-white bg-gray-200"></div><div class="w-8 h-8 rounded-full border-2 border-white bg-gray-300"></div><div class="w-8 h-8 rounded-full border-2 border-white bg-gray-400"></div></div><a href="#" class="bg-gray-900 text-white px-6 py-2 rounded-lg font-bold hover:bg-upl transition-colors shadow-md">En savoir plus</a></div></div></div>';
+                        }).join('');
+                    }
+                    if (window.UPLEventsView) window.UPLEventsView.refresh();
+                } catch (error) {
+                    console.error('Error loading events:', error);
+                    container.innerHTML = '<p class="text-center py-10">' + (t.erreurChargement || 'Erreur lors du chargement des événements.') + '</p>';
+                }
+            }
+
+            loadEvents();
+        });
+    </script>
+    <script>
+        /* Événements : filtres, recherche, événements passés */
+        (function () {
+            var CATS = { 'Conférences': /conf[ée]rence/i, 'Ateliers': /atelier|formation/i, 'Sports': /sport/i, 'Culture': /cultur/i };
+            var ON = ['bg-upl', 'text-white', 'shadow-md'];
+            var OFF = ['bg-white', 'text-gray-700', 'border', 'border-gray-200', 'hover:border-upl', 'shadow-sm'];
+            var state = { filter: null, query: '', showPast: false };
+            function norm(v) { return (v || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim(); }
+            function message(id, before) {
+                var el = document.getElementById(id);
+                if (el) return el;
+                var list = document.getElementById('events-container');
+                el = document.createElement('p');
+                el.id = id;
+                el.className = id === 'events-notice' ? 'u3d-notice mb-8' : 'u3d-empty';
+                el.setAttribute('role', 'status');
+                list.parentElement.insertBefore(el, before ? list : list.nextSibling);
+                return el;
+            }
+            function refresh() {
+                var list = document.getElementById('events-container');
+                var toggle = document.getElementById('events-past-toggle');
+                if (!list) return;
+                var cards = [].slice.call(list.children).filter(function (c) { return c.hasAttribute('data-ts'); });
+                if (!cards.length) { if (toggle) toggle.parentElement.hidden = true; return; }
+                var now = Date.now(), upcoming = 0, past = 0;
+                cards.forEach(function (c) {
+                    var raw = c.getAttribute('data-ts');
+                    var isPast = raw !== '' && Number(raw) < now;
+                    c.classList.toggle('is-past', isPast);
+                    if (isPast && !c.querySelector('.u3d-past-tag')) {
+                        var tag = document.createElement('span');
+                        tag.className = 'u3d-past-tag';
+                        tag.textContent = 'Terminé';
+                        (c.querySelector('.relative') || c).appendChild(tag);
+                    }
+                    if (isPast) past++; else upcoming++;
+                });
+                var showPast = state.showPast || upcoming === 0;
+                var shown = 0;
+                cards.forEach(function (c) {
+                    var on = (!state.filter || state.filter.test(c.getAttribute('data-cat') || ''))
+                        && (!state.query || norm(c.textContent).indexOf(state.query) !== -1)
+                        && (!c.classList.contains('is-past') || showPast);
+                    c.style.display = on ? '' : 'none';
+                    if (on) shown++;
+                });
+                var notice = message('events-notice', true);
+                notice.hidden = upcoming > 0;
+                notice.textContent = "Aucun événement à venir pour le moment. Les prochaines dates seront annoncées ici ; voici les derniers événements de l'UPL.";
+                var empty = message('events-empty', false);
+                empty.hidden = shown > 0;
+                empty.textContent = state.query ? 'Aucun événement ne correspond à votre recherche.' : 'Aucun événement dans cette catégorie pour le moment.';
+                if (toggle) {
+                    toggle.parentElement.hidden = upcoming === 0 || past === 0;
+                    toggle.textContent = state.showPast ? 'Masquer les événements passés' : 'Voir les événements passés';
+                    toggle.setAttribute('aria-expanded', String(state.showPast));
+                }
+            }
+            document.addEventListener('DOMContentLoaded', function () {
+                var bar = document.getElementById('events-filters');
+                if (bar) bar.addEventListener('click', function (e) {
+                    var btn = e.target.closest('button');
+                    if (!btn) return;
+                    [].forEach.call(bar.querySelectorAll('button'), function (b) {
+                        var on = b === btn;
+                        b.setAttribute('aria-pressed', String(on));
+                        ON.forEach(function (k) { b.classList.toggle(k, on); });
+                        OFF.forEach(function (k) { b.classList.toggle(k, !on); });
+                    });
+                    state.filter = CATS[btn.textContent.trim()] || null;
+                    refresh();
+                });
+                var search = document.getElementById('events-search');
+                if (search) search.addEventListener('input', function () { state.query = norm(search.value); refresh(); });
+                var toggle = document.getElementById('events-past-toggle');
+                if (toggle) toggle.addEventListener('click', function () { state.showPast = !state.showPast; refresh(); });
+            });
+            window.UPLEventsView = { refresh: refresh };
+        })();
+    </script>
+    <script src="../assets/js/main.js?v=2"></script>
+    <script src="../assets/js/translations.js"></script>
+    <script type="module" src="../assets/js/upl-3d.js?v=6"></script>
+</body>
+
+</html>

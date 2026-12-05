@@ -1,0 +1,37 @@
+{
+  "source": "Événements repris de la page d'accueil de upl-univ.ac. Utilisés quand l'API de l'UPL ne répond pas.",
+  "data": [
+    {
+      "titre": "Portes ouvertes - sur le campus",
+      "description": "Découvrez notre campus et rencontrez notre communauté universitaire.",
+      "type": "Rencontrez UPL",
+      "lieu": "Campus UPL",
+      "debut_le": "2026-02-07T12:00:00",
+      "meta": { "time": "À confirmer", "image_url": "https://upl-univ.ac/assets/img/people/image.jpg" }
+    },
+    {
+      "titre": "Date limite d'admission",
+      "description": "Demandes d'admission à la session d'automne 2026 pour les candidatures universitaires.",
+      "type": "Dates importantes",
+      "lieu": "Campus UPL",
+      "debut_le": "2026-01-15T12:00:00",
+      "meta": { "time": "À confirmer", "image_url": "https://upl-univ.ac/assets/img/content/Examens-112-of-123-1024x681.jpg" }
+    },
+    {
+      "titre": "Le droit d'auteur et l'enseignement",
+      "description": "Suis-je sur la bonne voie? Formation sur les aspects légaux de l'enseignement.",
+      "type": "Formation",
+      "lieu": "Bibliothèque de l'UPL",
+      "debut_le": "2026-01-15T12:00:00",
+      "meta": { "time": "À confirmer", "image_url": "https://upl-univ.ac/assets/img/content/20250401-_UPL1485-2048x1363.jpg" }
+    },
+    {
+      "titre": "Introduction à l'IA",
+      "description": "Entrer dans la boite noire: démystifier le fonctionnement de l'intelligence artificielle.",
+      "type": "Technologie",
+      "lieu": "Campus UPL",
+      "debut_le": "2026-01-15T12:00:00",
+      "meta": { "time": "À confirmer", "image_url": "https://upl-univ.ac/assets/img/content/tech-support-expert-wearing-headphones-doing-checkup-ai-systems.jpg" }
+    }
+  ]
+}

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>À propos - UPL - Université Protestante de Lubumbashi</title>
+    <meta name="description" content="Découvrez l'histoire, la mission et les valeurs de l'Université Protestante de Lubumbashi. Nichée au cœur de Lubumbashi, l'UPL est la deuxième plus grande université du Grand Katanga.">
+    <meta name="keywords" content="histoire UPL, mission université, valeurs chrétiennes, Lubumbashi, RDC">
+    <link rel="icon" type="image/png" href="https://upl-univ.ac/assets/img/ui/logo.png">
+    <link rel="apple-touch-icon" href="https://upl-univ.ac/assets/img/ui/logo.png">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://upl-univ.ac/a-propos.html">
+    <meta property="og:title" content="À propos - UPL">
+    <meta property="og:description" content="Découvrez l'histoire, la mission et les valeurs de l'Université Protestante de Lubumbashi.">
+    <meta property="og:image" content="https://upl-univ.ac/images/og-image.jpg">
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="À propos - UPL">
+    <meta property="twitter:description" content="Découvrez l'histoire, la mission et les valeurs de l'Université Protestante de Lubumbashi.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/upl-3d.css?v=6">
+</head>
+
+<body class="bg-white" data-page="apropos">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-upl focus:text-white focus:rounded-md">Aller au contenu principal</a>
+    <nav id="main-nav" class="fixed top-0 w-full z-50 py-4 md:py-5 px-4 md:px-10 text-white" role="navigation" aria-label="Navigation principale">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-6">
+            <!-- Logo + marque -->
+            <a href="../index.html" class="flex items-center space-x-3 logo-container" aria-label="Retour à l'accueil">
+                <img src="https://upl-univ.ac/assets/img/ui/logo.png" alt="Logo UPL - Université Protestante de Lubumbashi" class="h-10 md:h-11 w-auto">
+                <span class="text-2xl md:text-3xl font-semibold tracking-tight">UPL</span>
+            </a>
+            <!-- Liens principaux -->
+            <div class="hidden lg:flex items-center space-x-10 text-sm font-medium ml-6 xl:ml-10">
+                <a href="../index.html" class="nav-item">Accueil</a>
+                <a href="a-propos.html" class="nav-item" aria-current="page">À propos</a>
+                <a href="programmes.html" class="nav-item">Programmes</a>
+                <a href="admissions.html" class="nav-item">Admissions</a>
+                <a href="frais.html" class="nav-item">Frais</a>
+                <a href="bibliotheque.html" class="nav-item">Bibliothèque</a>
+                <a href="publications.html" class="nav-item">Publications</a>
+            </div>
+            <!-- Actions à droite -->
+            <div class="flex items-center space-x-3 md:space-x-4 ml-4 md:ml-6">
+                <!-- Sélecteur de langue -->
+                <div class="hidden sm:flex items-center">
+                    <select id="lang-selector" class="lang-selector px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-white/50" aria-label="Sélectionner la langue">
+                        <option value="fr" selected>FR</option>
+                        <option value="en">EN</option>
+                        <option value="ko">KO</option>
+                    </select>
+                </div>
+                <!-- Boutons d'action -->
+                <div class="hidden md:flex action-buttons">
+                    <a href="https://admission.upl-univ.ac" target="_blank" rel="noopener noreferrer" class="action-btn px-3 py-2 text-xs font-semibold uppercase tracking-wide">
+                        Admissions 2026
+                    </a>
+                    <a href="portail.html" class="action-btn px-3 py-2 text-xs font-semibold uppercase tracking-wide bg-white text-upl border-white">
+                        Portail
+                    </a>
+                </div>
+                <!-- Menu mobile -->
+                <button id="mobile-menu-btn" class="lg:hidden text-2xl" aria-label="Menu mobile" aria-expanded="false">☰</button>
+            </div>
+        </div>
+        <!-- Menu mobile -->
+        <div id="mobile-menu" class="hidden lg:hidden fixed inset-0 w-full h-full bg-upl z-50 pt-20">
+            <div class="flex flex-col space-y-6 p-6 h-full">
+                <div class="flex items-center space-x-3 pb-4 border-b border-white/20 mb-4">
+                    <img src="https://upl-univ.ac/assets/img/ui/logo.png" alt="Logo UPL" class="h-12 w-auto">
+                    <span class="text-2xl font-semibold text-white">UPL</span>
+                </div>
+                <a href="../index.html" class="mobile-nav-item text-white text-lg font-medium hover:text-gray-200 transition py-3">Accueil</a>
+                <a href="a-propos.html" class="mobile-nav-item text-white text-lg font-medium hover:text-gray-200 transition py-3" aria-current="page">À propos</a>
+                <a href="programmes.html" class="mobile-nav-item text-white text-lg font-medium hover:text-gray-200 transition py-3">Programmes</a>
+                <a href="admissions.html" class="mobile-nav-item text-white text-lg font-medium hover:text-gray-200 transition py-3">Admissions</a>
+                <a href="frais.html" class="mobile-nav-item text-white text-lg font-medium hover:text-gray-200 transition py-3">Frais</a>
+                <a href="bibliotheque.html" class="mobile-nav-item text-white text-lg font-medium hover:text-gray-200 transition py-3">Bibliothèque</a>
+                <a href="publications.html" class="mobile-nav-item text-white text-lg font-medium hover:text-gray-200 transition py-3">Publications</a>
+                <div class="pt-4 space-y-3">
+                    <a href="https://admission.upl-univ.ac" target="_blank" rel="noopener noreferrer" class="block text-center text-white text-base font-medium px-4 py-2 bg-white/10 border border-white/30 hover:bg-white/20">Admissions 2026</a>
+                    <a href="portail.html" class="block text-center text-white text-base font-medium px-4 py-2 bg-white/20 border border-white/30 hover:bg-white/30">Portail</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main id="main-content">
+        <!-- Hero -->
+        <section class="page-hero relative min-h-[55vh] flex items-center justify-center overflow-hidden pt-24 md:pt-28" data-nav-color="transparent">
+            <div class="absolute inset-0 bg-upl" aria-hidden="true"></div>
+            <div class="relative z-10 text-center text-white px-4">
+                <h1 class="text-3xl md:text-4xl lg:text-5xl font-semibold mb-3 tracking-tight">À propos de l'UPL</h1>
+                <p class="text-lg md:text-xl text-gray-100 max-w-2xl mx-auto">Nichée au cœur de la ville cuprifère de Lubumbashi</p>
+            </div>
+        </section>
+
+        <!-- Notre Histoire -->
+        <section class="py-16 md:py-20 bg-white" data-nav-color="white">
+            <div class="max-w-7xl mx-auto px-4 md:px-6">
+                <div class="grid md:grid-cols-2 gap-10 md:gap-12 items-center">
+                    <div class="order-2 md:order-1">
+                        <div class="section-title mb-6">
+                            <h2 class="text-2xl md:text-3xl font-semibold text-gray-900 mb-3 tracking-tight">Notre Histoire</h2>
+                            <div class="section-line w-16 h-0.5 mt-2"></div>
+                        </div>
+                        <p class="text-base text-gray-700 leading-relaxed mb-4">
+                            Nichée au cœur de la ville cuprifère de Lubumbashi, l'Université Protestante de Lubumbashi se classe désormais comme la deuxième plus grande université de la Province du Grand Katanga.
+                        </p>
+                        <p class="text-base text-gray-700 leading-relaxed mb-6">
+                            Chaque jour, cette Université privée s'agrandit et se transforme pour rivaliser avec les plus prestigieuses institutions universitaires mondiales. Elle figure parmi les joyaux de l'enseignement supérieur et Universitaire de la République Démocratique
+                            du Congo.
+                        </p>
+                        <div class="bg-blue-50 p-5 border-l-4 border-upl">
+                            <p class="text-gray-800 font-semibold italic">"Former aujourd'hui, bâtir l'avenir de demain!"</p>
+                        </div>
+                    </div>
+                    <div class="order-1 md:order-2">
+                        <div class="relative overflow-hidden rounded-lg">
+                            <img src="https://upl-univ.ac/assets/img/people/lee_recteur.jpeg" class="w-full h-auto object-cover object-center" alt="Le Recteur de l'UPL">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 md:py-20 bg-gray-50" data-nav-color="white">
+            <div class="max-w-7xl mx-auto px-4 md:px-6">
+                <div class="grid md:grid-cols-3 gap-6 md:gap-8">
+                    <div class="bg-white p-6 md:p-8 border border-gray-200">
+                        <div class="w-14 h-14 bg-upl flex items-center justify-center mb-5">
+                            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-upl mb-3">Comité de gestion</h3>
+                        <p class="text-sm text-gray-700 leading-relaxed mb-3">L'UPL est dirigée par un comité de gestion dévoué qui veille à l'excellence académique et au développement institutionnel.</p>
+                        <p class="text-sm text-gray-700 leading-relaxed">Notre comité travaille en étroite collaboration avec les facultés, les départements et la communauté étudiante pour assurer une gouvernance transparente et efficace.</p>
+                    </div>
+                    <div class="bg-white p-6 md:p-8 border border-gray-200">
+                        <div class="w-14 h-14 bg-upl flex items-center justify-center mb-5">
+                            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-upl mb-3">Infrastructures</h3>
+                        <p class="text-sm text-gray-700 leading-relaxed mb-3">L'UPL dispose d'infrastructures modernes et bien équipées pour offrir un environnement d'apprentissage optimal.</p>
+                        <p class="text-sm text-gray-700 leading-relaxed">Nos installations comprennent des salles de cours modernes, des laboratoires équipés, une bibliothèque bien fournie, et des espaces communs pour la vie étudiante.</p>
+                    </div>
+                    <div class="bg-white p-6 md:p-8 border border-gray-200">
+                        <div class="w-14 h-14 bg-upl flex items-center justify-center mb-5">
+                            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-upl mb-3">Excellence</h3>
+                        <p class="text-sm text-gray-700 leading-relaxed mb-3">L'UPL s'engage à offrir une éducation de qualité supérieure qui forme des leaders compétents et éthiques.</p>
+                        <p class="text-sm text-gray-700 leading-relaxed">Notre approche pédagogique combine excellence académique et valeurs chrétiennes pour un développement intégral de nos étudiants.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mission -->
+        <section class="py-16 md:py-20 bg-upl text-white" data-nav-color="dark">
+            <div class="max-w-7xl mx-auto px-4 md:px-6">
+                <div class="max-w-4xl mx-auto text-center section-title">
+                    <h2 class="text-2xl md:text-3xl font-semibold mb-3 tracking-tight">Notre Mission</h2>
+                    <div class="section-line w-16 h-0.5 bg-white mx-auto mt-2 mb-8"></div>
+                    <p class="text-base md:text-lg leading-relaxed mb-4 text-gray-100">
+                        Engagée dans une dynamique de progrès et résolue à offrir à la jeunesse congolaise un cadre favorable à son épanouissement moral et intellectuel, l'UPL réaffirme son attachement à la vision nationale de développement par l'éducation.
+                    </p>
+                    <p class="text-base md:text-lg leading-relaxed text-gray-100">
+                        Elle compte sur le soutien crucial du Gouvernement Congolais, qui a fait de l'éducation et de la formation universitaire et professionnelle une priorité stratégique et incontournable pour l'avenir du pays.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter -->
+        <section class="newsletter-section py-12 md:py-16" data-nav-color="dark" aria-label="Newsletter">
+            <div class="max-w-4xl mx-auto px-4 md:px-6 text-center">
+                <h2 class="text-2xl md:text-3xl font-semibold text-white mb-3 tracking-tight">Restez informé</h2>
+                <p class="text-base text-white/90 mb-6 max-w-2xl mx-auto">Abonnez-vous à notre newsletter pour recevoir les dernières actualités et informations de l'UPL.</p>
+                <form id="newsletter-form" class="max-w-md mx-auto flex flex-col sm:flex-row gap-3">
+                    <input type="email" id="newsletter-email" required placeholder="Votre adresse email" class="newsletter-input flex-1 px-6 py-3.5 text-gray-900" aria-label="Adresse email">
+                    <button type="submit" class="bg-white text-upl px-8 py-3.5 font-semibold hover:bg-gray-100 border border-gray-200">S'abonner</button>
+                </form>
+                <div id="newsletter-success" class="hidden mt-4 text-green-200">Merci pour votre abonnement !</div>
+                <div id="newsletter-error" class="hidden mt-4 text-red-200">Une erreur s'est produite. Veuillez réessayer.</div>
+            </div>
+        </section>
+
+        <footer id="footer" class="footer-main bg-white text-gray-900" data-nav-color="white">
+            <div class="max-w-7xl mx-auto px-4 md:px-6 py-12 md:py-16">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12">
+                    <div class="lg:col-span-4">
+                        <div class="flex items-start mb-4">
+                            <svg class="w-5 h-5 text-amber-600 mr-2 mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
+                            <div>
+                                <h4 class="font-bold text-lg mb-2">Université Protestante de Lubumbashi</h4>
+                                <p class="text-sm text-gray-700 mb-2">2179, Av. 30 Juin Coin Kimbangu</p>
+                                <p class="text-sm text-gray-700 mb-4">C/Lubumbashi, Haut-Katanga, RDC</p>
+                                <p class="text-sm text-gray-700 mb-2">Tél. <a href="tel:+243999804055" class="hover:underline">+243 99 980 4055</a></p>
+                                <p class="text-sm text-gray-700">Email <a href="mailto:info@upl-univ.ac" class="hover:underline">info@upl-univ.ac</a></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-6 grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+                        <div>
+                            <h5 class="font-bold text-sm mb-3">UPL Login</h5>
+                            <ul class="text-xs md:text-sm space-y-2 text-gray-700">
+                                <li><a href="https://etudiant.upl-univ.ac/login" target="_blank" rel="noopener noreferrer" class="hover:underline">Espace étudiant</a></li>
+                                <li><a href="https://enseignant.upl-univ.ac/login" target="_blank" rel="noopener noreferrer" class="hover:underline">Enseignant</a></li>
+                                <li><a href="portail.html" class="hover:underline">Portail décanat</a></li>
+                                <li><a href="https://upl-univ.ac/webmail/" target="_blank" rel="noopener noreferrer" class="hover:underline">Webmail</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-sm mb-3">Admissions</h5>
+                            <ul class="text-xs md:text-sm space-y-2 text-gray-700">
+                                <li><a href="admissions.html" class="hover:underline">Orientation & Inscription</a></li>
+                                <li><a href="frais.html" class="hover:underline">Frais de scolarité</a></li>
+                                <li><a href="admissions.html" class="hover:underline">Documents</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-sm mb-3">À propos</h5>
+                            <ul class="text-xs md:text-sm space-y-2 text-gray-700">
+                                <li><a href="a-propos.html" class="hover:underline">Notre Histoire</a></li>
+                                <li><a href="bibliotheque.html" class="hover:underline">Bibliothèque</a></li>
+                                <li><a href="publications.html" class="hover:underline">Publications</a></li>
+                                <li><a href="projets.html" class="hover:underline">Nos Projets</a></li>
+                                <li><a href="evenements.html" class="hover:underline">Événements</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-sm mb-3 text-amber-600">MESURES D'URGENCE</h5>
+                            <p class="text-xs md:text-sm text-gray-700">Composer le <a href="tel:+243999804055" class="hover:underline">+243 99 980 4055</a></p>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-2">
+                        <h5 class="font-bold text-sm mb-3">Suivez-nous</h5>
+                        <div class="flex space-x-3 mb-4">
+                            <a href="https://web.facebook.com/OfficielUPL/?_rdc=1&_rdr#" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-10 h-10 bg-gray-900 rounded-full flex items-center justify-center text-white hover:bg-blue-600 transition"> <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+                            <a href="https://www.linkedin.com/school/upl-univ/posts/?feedView=all" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-10 h-10 bg-gray-900 rounded-full flex items-center justify-center text-white hover:bg-blue-700 transition">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+                            <a href="https://www.instagram.com/officiel_upl/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 bg-gray-900 rounded-full flex items-center justify-center text-white hover:bg-pink-600 transition"> <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+                        </div>
+                        <a href="contact.html" class="btn-upl inline-block px-6 py-2.5 text-sm">Des questions?</a>
+                        <div class="mt-6">
+                            <p class="text-sm text-gray-700 mb-2">Ville de Lubumbashi</p>
+                            <img src="https://upl-univ.ac/assets/img/ui/logo.png" alt="Logo UPL" class="h-16 w-16 md:h-20 md:w-20">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bar py-4 px-4 md:px-6">
+                <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-xs md:text-sm space-y-2 md:space-y-0">
+                    <div class="flex flex-col md:flex-row flex-wrap justify-center md:justify-start gap-2 md:gap-4 text-center md:text-left">
+                        <span>© 2026 Université Protestante de Lubumbashi</span>
+                        <span class="hidden md:inline">|</span>
+                        <span>Tous droits réservés</span>
+                        <span class="hidden md:inline">|</span>
+                        <a href="mentions-legales.html" class="hover:underline">Conditions générales</a>
+                        <span class="hidden md:inline">|</span>
+                        <a href="politique-confidentialite.html" class="hover:underline">Confidentialité</a>
+                        <span class="hidden md:inline">|</span>
+                        <a href="mentions-legales.html" class="hover:underline">Mentions légales</a>
+                        <span class="hidden md:inline">|</span>
+                        <a href="sitemap.html" class="hover:underline">Plan du site</a>
+                        <span class="hidden md:inline">|</span>
+                        <span class="text-gray-400">DÉCRET N°06/0106 DU 12 JUIN 2006</span>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script src="../assets/js/main.js?v=2"></script>
+    <script src="../assets/js/translations.js"></script>
+    <script src="../assets/js/newsletter.js?v=4"></script>
+    <script type="module" src="../assets/js/upl-3d.js?v=6"></script>
+</body>
+
+</html>

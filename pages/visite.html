@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Visite virtuelle - UPL - Université Protestante de Lubumbashi</title>
+    <meta name="description" content="Visitez l'Université Protestante de Lubumbashi sans vous déplacer : le campus vu du ciel, l'entrée, la bibliothèque, les salles, le studio, les facultés et la remise des diplômes, en images réelles.">
+    <link rel="icon" type="image/png" href="https://upl-univ.ac/assets/img/ui/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/visite.css?v=1">
+</head>
+
+<body>
+    <a class="tour-skip" href="#tour-panel">Aller aux informations du lieu</a>
+
+    <canvas id="tour-canvas" aria-hidden="true"></canvas>
+    <img id="tour-fallback" alt="" hidden>
+    <div id="tour-pins" class="tour-pins"></div>
+
+    <header class="tour-top">
+        <a href="../index.html" class="tour-brand" aria-label="Retour à l'accueil de l'UPL">
+            <img src="https://upl-univ.ac/assets/img/ui/logo.png" alt="" width="40" height="40">
+            <span><strong>UPL</strong><small>Visite virtuelle</small></span>
+        </a>
+        <p class="tour-count" aria-live="polite"><span id="tour-index">1</span> / <span id="tour-total">9</span></p>
+        <a href="../index.html" class="tour-exit">Quitter la visite</a>
+    </header>
+
+    <aside id="tour-panel" class="tour-panel" aria-live="polite">
+        <button type="button" class="tour-panel__toggle" aria-expanded="true" aria-controls="tour-panel-body">
+            <span class="sr-only">Afficher ou masquer les informations</span>
+        </button>
+        <div id="tour-panel-body" class="tour-panel__body">
+            <p class="tour-kicker" id="tour-kicker"></p>
+            <h1 id="tour-title"></h1>
+            <p class="tour-text" id="tour-text"></p>
+            <dl class="tour-facts" id="tour-facts"></dl>
+            <div class="tour-map" id="tour-map" hidden></div>
+            <a class="tour-link" id="tour-link" href="#"></a>
+        </div>
+    </aside>
+
+    <div class="tour-tip" id="tour-tip" role="dialog" aria-modal="false" aria-labelledby="tour-tip-title" hidden>
+        <button type="button" class="tour-tip__close" aria-label="Fermer">×</button>
+        <h2 id="tour-tip-title"></h2>
+        <p id="tour-tip-text"></p>
+    </div>
+
+    <nav class="tour-nav" aria-label="Lieux de la visite">
+        <button type="button" class="tour-btn" id="tour-prev" aria-label="Lieu précédent">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <ol class="tour-steps" id="tour-steps"></ol>
+        <button type="button" class="tour-btn" id="tour-next" aria-label="Lieu suivant">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+        <button type="button" class="tour-btn tour-play" id="tour-play" aria-pressed="false">
+            <svg class="i-play" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+            <span>Visite guidée</span>
+        </button>
+    </nav>
+
+    <p class="tour-hint" id="tour-hint">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 013 0V12M11 11.5v-2a1.5 1.5 0 013 0V12M14 10.5a1.5 1.5 0 013 0V12M17 11a1.5 1.5 0 013 0v4a6 6 0 01-6 6h-2a6 6 0 01-5-2.7L4.3 15a1.5 1.5 0 012.5-1.6L8 15"/></svg>
+        Glissez pour regarder autour de vous
+    </p>
+
+    <section class="tour-intro" id="tour-intro" aria-labelledby="tour-intro-title">
+        <div class="tour-intro__inner">
+            <img src="https://upl-univ.ac/assets/img/ui/logo.png" alt="" width="84" height="84">
+            <p class="tour-kicker">Visite virtuelle</p>
+            <h1 id="tour-intro-title">Entrez dans l'Université Protestante de Lubumbashi</h1>
+            <p>Le campus vu du ciel, l'entrée principale, la bibliothèque, les salles, le studio, les huit facultés et la remise des diplômes : en images réelles, sans vous déplacer.</p>
+            <button type="button" class="tour-enter" id="tour-enter">Commencer la visite</button>
+            <p class="tour-intro__note" id="tour-loading" aria-live="polite">Préparation de la visite…</p>
+        </div>
+    </section>
+
+    <script type="module" src="../assets/js/visite.js?v=3"></script>
+</body>
+
+</html>

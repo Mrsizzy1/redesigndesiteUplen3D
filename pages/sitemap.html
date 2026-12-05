@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan du site - UPL</title>
+    <meta name="description"
+        content="Plan du site de l'Université Protestante de Lubumbashi. Accédez facilement à toutes les pages et sections du site.">
+    <meta name="keywords" content="plan du site, sitemap, UPL, Université Protestante de Lubumbashi">
+    <link rel="icon" type="image/png" href="https://upl-univ.ac/assets/img/ui/logo.png">
+    <link rel="apple-touch-icon" href="https://upl-univ.ac/assets/img/ui/logo.png">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://upl-univ.ac/sitemap.html">
+    <meta property="og:title" content="Plan du site - UPL">
+    <meta property="og:description" content="Plan du site de l'Université Protestante de Lubumbashi">
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Plan du site - UPL">
+    <meta property="twitter:description" content="Plan du site de l'Université Protestante de Lubumbashi">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/upl-3d.css?v=6">
+</head>
+
+<body class="bg-white" data-page="sitemap">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-upl focus:text-white focus:rounded-md">Aller au contenu principal</a>
+    <nav id="main-nav" class="fixed top-0 w-full z-50 py-4 md:py-5 px-4 md:px-10 text-white" role="navigation" aria-label="Navigation principale">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-6">
+            <!-- Logo + marque -->
+            <a href="../index.html" class="flex items-center space-x-3 logo-container" aria-label="Retour à l'accueil">
+                <img src="https://upl-univ.ac/assets/img/ui/logo.png" alt="Logo UPL - Université Protestante de Lubumbashi" class="h-10 md:h-11 w-auto">
+                <span class="text-2xl md:text-3xl font-semibold tracking-tight">UPL</span>
+            </a>
+            <!-- Liens principaux -->
+            <div class="hidden lg:flex items-center space-x-10 text-sm font-medium ml-6 xl:ml-10">
+                <a href="../index.html" class="nav-item">Accueil</a>
+                <a href="a-propos.html" class="nav-item">À propos</a>
+                <a href="programmes.html" class="nav-item">Programmes</a>
+                <a href="admissions.html" class="nav-item">Admissions</a>
+                <a href="frais.html" class="nav-item">Frais</a>
+                <a href="bibliotheque.html" class="nav-item">Bibliothèque</a>
+                <a href="publications.html" class="nav-item">Publications</a>
+            </div>
+            <!-- Actions à droite -->
+            <div class="flex items-center space-x-3 md:space-x-4 ml-4 md:ml-6">
+                <!-- Sélecteur de langue -->
+                <div class="hidden sm:flex items-center">
+                    <select id="lang-selector" class="lang-selector px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-white/50" aria-label="Sélectionner la langue">
+                        <option value="fr" selected>FR</option>
+                        <option value="en">EN</option>
+                        <option value="ko">KO</option>
+                    </select>
+                </div>
+                <!-- Boutons d'action -->
+                <div class="hidden md:flex action-buttons">
+                    <a href="https://admission.upl-univ.ac" target="_blank" rel="noopener noreferrer" class="action-btn px-3 py-2 text-xs font-semibold uppercase tracking-wide">
+                        Admissions 2026
+                    </a>
+                    <a href="portail.html" class="action-btn px-3 py-2 text-xs font-semibold uppercase tracking-wide bg-white text-upl border-white">
+                        Portail
+                    </a>
+                </div>
+                <!-- Menu mobile -->
+                <button id="mobile-menu-btn" class="lg:hidden text-2xl" aria-label="Menu mobile" aria-expanded="false">☰</button>
+            </div>
+        </div>
+        <!-- Menu mobile -->
+        <div id="mobile-menu" class="hidden lg:hidden fixed inset-0 w-full h-full bg-upl z-50 pt-20">
+            <div class="flex flex-col space-y-6 p-6 h-full">
+                <div class="flex items-center space-x-3 pb-4 border-b border-white/20 mb-4">
+                    <img src="https://upl-univ.ac/assets/img/ui/logo.png" alt="Logo UPL" class="h-12 w-auto">
+                    <span class="text-2xl font-semibold text-white">UPL</span>
+                </div>
+                <a href="../index.html" class="mobile-nav-item text-white text-lg font-medium hover:text-gray-200 transition py-3">Accueil</a>
+                <a href="a-propos.html" class="mobile-nav-item text-white text-lg font-medium hover:text-gray-200 transition py-3">À propos</a>
+                <a href="programmes.html" class="mobile-nav-item text-white text-lg font-medium hover:text-gray-200 transition py-3">Programmes</a>
+                <a href="admissions.html" class="mobile-nav-item text-white text-lg font-medium hover:text-gray-200 transition py-3">Admissions</a>
+                <a href="frais.html" class="mobile-nav-item text-white text-lg font-medium hover:text-gray-200 transition py-3">Frais</a>
+                <a href="bibliotheque.html" class="mobile-nav-item text-white text-lg font-medium hover:text-gray-200 transition py-3">Bibliothèque</a>
+                <a href="publications.html" class="mobile-nav-item text-white text-lg font-medium hover:text-gray-200 transition py-3">Publications</a>
+                <div class="pt-4 space-y-3">
+                    <a href="https://admission.upl-univ.ac" target="_blank" rel="noopener noreferrer" class="block text-center text-white text-base font-medium px-4 py-2 bg-white/10 border border-white/30 hover:bg-white/20">Admissions 2026</a>
+                    <a href="portail.html" class="block text-center text-white text-base font-medium px-4 py-2 bg-white/20 border border-white/30 hover:bg-white/30">Portail</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main id="main-content" class="pt-20">
+        <section class="py-16 md:py-24 bg-white" data-nav-color="white">
+            <div class="max-w-7xl mx-auto px-4 md:px-6">
+                <div class="mb-12">
+                    <h1 class="text-4xl md:text-5xl font-light text-gray-900 mb-4 tracking-tight">Plan du site</h1>
+                    <div class="w-24 h-0.5 bg-upl"></div>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Pages principales -->
+                    <div>
+                        <h2 class="text-2xl font-semibold text-upl mb-4">Pages principales</h2>
+                        <ul class="space-y-2 text-gray-700">
+                            <li><a href="../index.html" class="hover:text-upl hover:underline transition">Accueil</a>
+                            </li>
+                            <li><a href="a-propos.html" class="hover:text-upl hover:underline transition">À propos</a>
+                            </li>
+                            <li><a href="programmes.html" class="hover:text-upl hover:underline transition">Programmes
+                                    d'études</a></li>
+                            <li><a href="admissions.html"
+                                    class="hover:text-upl hover:underline transition">Admissions</a></li>
+                            <li><a href="frais.html" class="hover:text-upl hover:underline transition">Frais de scolarité</a></li>
+                            <li><a href="contact.html" class="hover:text-upl hover:underline transition">Contact</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Ressources académiques -->
+                    <div>
+                        <h2 class="text-2xl font-semibold text-upl mb-4">Ressources académiques</h2>
+                        <ul class="space-y-2 text-gray-700">
+                            <li><a href="bibliotheque.html"
+                                    class="hover:text-upl hover:underline transition">Bibliothèque</a></li>
+                            <li><a href="publications.html"
+                                    class="hover:text-upl hover:underline transition">Publications</a></li>
+                            <li><a href="recherche.html" class="hover:text-upl hover:underline transition">Recherche</a>
+                            </li>
+                            <li><a href="corps-professoral.html" class="hover:text-upl hover:underline transition">Corps
+                                    professoral</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Vie étudiante -->
+                    <div>
+                        <h2 class="text-2xl font-semibold text-upl mb-4">Vie étudiante</h2>
+                        <ul class="space-y-2 text-gray-700">
+                            <li><a href="vie-etudiante.html" class="hover:text-upl hover:underline transition">Vie
+                                    étudiante</a></li>
+                            <li><a href="galerie.html" class="hover:text-upl hover:underline transition">Galerie</a>
+                            </li>
+                            <li><a href="carrieres.html" class="hover:text-upl hover:underline transition">Carrières</a>
+                            </li>
+                            <li><a href="partenariats.html"
+                                    class="hover:text-upl hover:underline transition">Partenariats</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Portails et services -->
+                    <div>
+                        <h2 class="text-2xl font-semibold text-upl mb-4">Portails et services</h2>
+                        <ul class="space-y-2 text-gray-700">
+                            <li><a href="portail.html" class="hover:text-upl hover:underline transition">Portail
+                                    décanat</a></li>
+                            <li><a href="https://etudiant.upl-univ.ac/login" target="_blank" rel="noopener noreferrer"
+                                    class="hover:text-upl hover:underline transition">Espace étudiant</a></li>
+                            <li><a href="https://enseignant.upl-univ.ac/login" target="_blank" rel="noopener noreferrer"
+                                    class="hover:text-upl hover:underline transition">Espace enseignant</a></li>
+                            <li><a href="https://upl-univ.ac/webmail/" target="_blank" rel="noopener noreferrer"
+                                    class="hover:text-upl hover:underline transition">Webmail</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Informations -->
+                    <div>
+                        <h2 class="text-2xl font-semibold text-upl mb-4">Informations</h2>
+                        <ul class="space-y-2 text-gray-700">
+                            <li><a href="faq.html" class="hover:text-upl hover:underline transition">FAQ</a></li>
+                            <li><a href="recherche.html" class="hover:text-upl hover:underline transition">Recherche sur
+                                    le site</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Informations légales -->
+                    <div>
+                        <h2 class="text-2xl font-semibold text-upl mb-4">Informations légales</h2>
+                        <ul class="space-y-2 text-gray-700">
+                            <li><a href="mentions-legales.html"
+                                    class="hover:text-upl hover:underline transition">Mentions légales</a></li>
+                            <li><a href="politique-confidentialite.html"
+                                    class="hover:text-upl hover:underline transition">Politique de confidentialité</a>
+                            </li>
+                            <li><a href="sitemap.html" class="hover:text-upl hover:underline transition">Plan du
+                                    site</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="footer" class="bg-white text-gray-900" data-nav-color="white">
+        <div class="max-w-7xl mx-auto px-4 md:px-6 py-12 md:py-16">
+            <div class="text-center">
+                <p class="text-sm text-gray-700">© 2026 Université Protestante de Lubumbashi. Tous droits réservés.</p>
+            </div>
+        </div>
+        <div class="footer-bar py-4 px-4 md:px-6">
+            <div
+                class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-xs md:text-sm space-y-2 md:space-y-0">
+                <div
+                    class="flex flex-col md:flex-row flex-wrap justify-center md:justify-start gap-2 md:gap-4 text-center md:text-left">
+                    <span>© 2026 Université Protestante de Lubumbashi</span>
+                    <span class="hidden md:inline">|</span>
+                    <span>Tous droits réservés</span>
+                    <span class="hidden md:inline">|</span>
+                    <a href="mentions-legales.html" class="hover:underline">Mentions légales</a>
+                    <span class="hidden md:inline">|</span>
+                    <a href="politique-confidentialite.html" class="hover:underline">Confidentialité</a>
+                    <span class="hidden md:inline">|</span>
+                    <a href="sitemap.html" class="hover:underline">Plan du site</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../assets/js/main.js?v=2"></script>
+    <script src="../assets/js/translations.js"></script>
+    <script type="module" src="../assets/js/upl-3d.js?v=6"></script>
+</body>
+
+</html>

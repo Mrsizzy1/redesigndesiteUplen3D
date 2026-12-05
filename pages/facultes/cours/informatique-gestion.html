@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informatique de Gestion - UPL | Plan des cours</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../assets/css/style.css">
+    <link rel="stylesheet" href="../../../assets/css/upl-3d.css?v=6">
+</head>
+<body class="bg-white text-gray-900" data-page="faculte">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-upl focus:text-white focus:rounded-md">Aller au contenu principal</a>
+
+    <section class="page-hero relative min-h-[40vh] flex items-center justify-center overflow-hidden pt-16" data-nav-color="transparent">
+        <div class="absolute inset-0 bg-upl" aria-hidden="true"></div>
+        <div class="relative z-10 text-center text-white px-4 max-w-4xl mx-auto">
+            <h1 class="text-3xl md:text-4xl lg:text-5xl font-semibold mb-3 tracking-tight">Informatique de Gestion</h1>
+            <p class="text-lg md:text-xl text-gray-100">Plan des cours par année (Bac 1 à Bac 3)</p>
+        </div>
+    </section>
+
+    <main id="main-content" class="py-16 md:py-20">
+        <div class="max-w-7xl mx-auto px-4 md:px-6">
+            <a href="../sciences-informatiques.html" class="inline-flex items-center text-upl font-semibold hover:underline mb-8">← Retour à Sciences Informatiques</a>
+            <section class="mb-8 bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
+                <h2 class="text-xl md:text-2xl font-semibold text-gray-900 mb-3">Filière Informatique de Gestion</h2>
+                <p class="text-gray-600 leading-relaxed mb-5">
+                    Cette filière forme des profils hybrides capables de modéliser les processus métier, analyser les besoins des directions fonctionnelles, et déployer des solutions numériques (ERP, reporting, outils décisionnels) pour améliorer la performance opérationnelle des entreprises.
+                </p>
+                <h3 class="text-xs font-semibold uppercase tracking-wide text-upl mb-2">Débouchés</h3>
+                <ul class="grid sm:grid-cols-2 gap-2 text-sm text-gray-700">
+                    <li class="bg-slate-50 rounded-lg px-3 py-2">Analyste fonctionnel SI</li>
+                    <li class="bg-slate-50 rounded-lg px-3 py-2">Assistant chef de projet SI</li>
+                    <li class="bg-slate-50 rounded-lg px-3 py-2">Consultant ERP junior</li>
+                    <li class="bg-slate-50 rounded-lg px-3 py-2">Business analyst junior</li>
+                </ul>
+            </section>
+            <div id="course-plan-root" data-plan-code="IG" class="space-y-8" data-course-plan-url="https://decanat.upl-univ.ac/api/filieres/{filiere_code}/cours">
+                <p class="text-gray-600 text-sm">Chargement du plan de cours…</p>
+            </div>
+        </div>
+    </main>
+    <script src="../../../assets/js/course-plan-env.js"></script>
+    <script src="../../../assets/js/course-plan.js?v=2" defer></script>
+    <script type="module" src="../../../assets/js/upl-3d.js?v=6"></script>
+</body>
+</html>

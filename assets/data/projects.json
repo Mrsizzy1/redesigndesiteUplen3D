@@ -1,0 +1,33 @@
+{
+  "source": "Textes repris du site upl-univ.ac (page Projets). Utilisés quand l'API de l'UPL ne répond pas.",
+  "data": [
+    {
+      "titre": "Nouveau Complexe Polytechnique",
+      "resume": "Un bâtiment bioclimatique de 3 étages abritant des laboratoires de pointe et des ateliers de prototypage.",
+      "statut": "Développement du campus",
+      "responsable": "Université Protestante de Lubumbashi",
+      "image_url": "https://upl-univ.ac/assets/img/people/image.jpg"
+    },
+    {
+      "titre": "Extension de la Bibliothèque Numérique",
+      "resume": "Mise en place d'un hub technologique avec accès à plus de 50 000 ressources académiques en ligne.",
+      "statut": "Développement du campus",
+      "responsable": "Bibliothèque de l'UPL",
+      "image_url": "https://upl-univ.ac/assets/img/content/20250401-_UPL1485-2048x1363.jpg"
+    },
+    {
+      "titre": "Auditorium Christian Mwando",
+      "resume": "Modernisation de l'amphithéâtre principal avec systèmes audio-visuels de dernière génération.",
+      "statut": "Développement du campus",
+      "responsable": "Université Protestante de Lubumbashi",
+      "image_url": "https://upl-univ.ac/assets/img/content/Examens-112-of-123-1024x681.jpg"
+    },
+    {
+      "titre": "Clinique Juridique Gratuite",
+      "resume": "Nos étudiants en droit, encadrés par des professeurs et des avocats, offrent des conseils juridiques gratuits aux populations les plus démunies de Lubumbashi.",
+      "statut": "Engagement communautaire",
+      "responsable": "Faculté de Droit",
+      "image_url": "https://upl-univ.ac/assets/img/people/people_facult%C3%A9s/Droit.png"
+    }
+  ]
+}

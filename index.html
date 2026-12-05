@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>UPL - Université Protestante de Lubumbashi</title>
+    <meta name="description" content="Université Protestante de Lubumbashi - Excellence académique et valeurs chrétiennes. Formons les leaders de demain pour la République Démocratique du Congo. Programmes d'études, admissions, recherche et vie étudiante.">
+    <meta name="keywords" content="université, Lubumbashi, RDC, Congo, enseignement supérieur, programmes universitaires, admission, recherche">
+    <meta name="author" content="Université Protestante de Lubumbashi">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://upl-univ.ac/assets/img/ui/logo.png">
+    <link rel="apple-touch-icon" href="https://upl-univ.ac/assets/img/ui/logo.png">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://upl-univ.ac/">
+    <meta property="og:title" content="UPL - Université Protestante de Lubumbashi">
+    <meta property="og:description" content="Excellence académique et valeurs chrétiennes. Formons les leaders de demain pour la République Démocratique du Congo.">
+    <meta property="og:image" content="https://upl-univ.ac/img/content/og-image.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://upl-univ.ac/">
+    <meta property="twitter:title" content="UPL - Université Protestante de Lubumbashi">
+    <meta property="twitter:description" content="Excellence académique et valeurs chrétiennes. Formons les leaders de demain pour la République Démocratique du Congo.">
+    <meta property="twitter:image" content="https://upl-univ.ac/images/og-image.jpg">
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "EducationalOrganization",
+            "name": "Université Protestante de Lubumbashi",
+            "alternateName": "UPL",
+            "url": "https://upl-univ.ac",
+            "logo": "https://upl-univ.ac/images/logo.png",
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "2179, Av. 30 Juin Coin Kimbangu",
+                "addressLocality": "Lubumbashi",
+                "addressRegion": "Haut-Katanga",
+                "addressCountry": "CD"
+            },
+            "contactPoint": {
+                "@type": "ContactPoint",
+                "telephone": "+243-99-980-4055",
+                "contactType": "Admissions",
+                "email": "info@upl-univ.ac"
+            },
+            "sameAs": [
+                "https://web.facebook.com/OfficielUPL",
+                "https://www.linkedin.com/school/upl-univ",
+                "https://www.instagram.com/officiel_upl"
+            ]
+        }
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/upl-3d.css?v=6">
+</head>
+
+<body class="bg-white touch-manipulation" data-page="index">
+    <!-- Lien d'évitement pour l'accessibilité -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-[max(1rem,env(safe-area-inset-top))] focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-upl focus:text-white focus:rounded-md">
+    Aller au contenu principal
+  </a>
+
+    <nav id="main-nav" class="fixed top-0 w-full z-50 py-4 md:py-5 px-3 sm:px-4 md:px-10 text-white" role="navigation" aria-label="Navigation principale">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-3 sm:gap-6 min-w-0">
+            <!-- Logo + marque -->
+            <a href="index.html" class="flex items-center space-x-3 logo-container" aria-label="Retour à l'accueil">
+                <img src="https://upl-univ.ac/assets/img/ui/logo.png" alt="Logo UPL - Université Protestante de Lubumbashi" class="h-10 md:h-11 w-auto">
+                <span class="text-2xl md:text-3xl font-semibold tracking-tight">UPL</span>
+            </a>
+
+            <!-- Liens principaux -->
+            <div class="hidden lg:flex items-center space-x-10 text-sm font-medium ml-6 xl:ml-10">
+                <a href="index.html" class="nav-item" aria-current="page">Accueil</a>
+                <a href="pages/a-propos.html" class="nav-item">À propos</a>
+                <a href="pages/programmes.html" class="nav-item">Programmes</a>
+                <a href="pages/admissions.html" class="nav-item">Admissions</a>
+                <a href="pages/frais.html" class="nav-item">Frais</a>
+                <a href="pages/bibliotheque.html" class="nav-item">Bibliothèque</a>
+                <a href="pages/publications.html" class="nav-item">Publications</a>
+            </div>
+
+            <!-- Actions à droite -->
+            <div class="flex items-center space-x-3 md:space-x-4 ml-4 md:ml-6">
+                <!-- Sélecteur de langue -->
+                <div class="hidden sm:flex items-center">
+                    <select id="lang-selector" class="lang-selector px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-white/50" aria-label="Sélectionner la langue">
+                        <option value="fr" selected>FR</option>
+                        <option value="en">EN</option>
+                        <option value="ko">KO</option>
+                    </select>
+                </div>
+                <!-- Boutons d'action -->
+                <div class="hidden md:flex action-buttons">
+                    <a href="https://admission.upl-univ.ac" target="_blank" rel="noopener noreferrer" class="action-btn px-3 py-2 text-xs font-semibold uppercase tracking-wide">
+                        Admissions 2026
+                    </a>
+                    <a href="pages/portail.html" class="action-btn px-3 py-2 text-xs font-semibold uppercase tracking-wide bg-white text-upl border-white">
+                        Portail
+                    </a>
+                </div>
+                <!-- Menu mobile -->
+                <button type="button" id="mobile-menu-btn" class="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center text-2xl rounded-md hover:bg-white/10 -mr-1" aria-label="Menu mobile" aria-expanded="false" aria-controls="mobile-menu">☰</button>
+            </div>
+        </div>
+
+        <!-- Menu mobile -->
+        <div id="mobile-menu" class="hidden lg:hidden fixed inset-0 w-full h-full min-h-[100dvh] bg-upl z-50 pt-16 sm:pt-20 overflow-y-auto overscroll-contain pb-[max(1.5rem,env(safe-area-inset-bottom))]" role="dialog" aria-modal="true" aria-label="Menu de navigation">
+            <button type="button" id="mobile-menu-close" class="absolute top-4 right-4 sm:top-6 sm:right-6 z-[60] min-w-[44px] min-h-[44px] flex items-center justify-center text-2xl text-white rounded-md hover:bg-white/10" aria-label="Fermer le menu">×</button>
+            <div class="flex flex-col space-y-4 sm:space-y-6 p-5 sm:p-6 h-full max-w-lg mx-auto">
+                <div class="flex items-center space-x-3 pb-4 border-b border-white/20 mb-4">
+                    <img src="https://upl-univ.ac/assets/img/ui/logo.png" alt="Logo UPL" class="h-12 w-auto">
+                    <span class="text-2xl font-semibold text-white">UPL</span>
+                </div>
+                <a href="index.html" class="mobile-nav-item text-white text-lg font-medium hover:text-gray-200 transition py-3">Accueil</a>
+                <a href="pages/a-propos.html" class="mobile-nav-item text-white text-lg font-medium hover:text-gray-200 transition py-3">À propos</a>
+                <a href="pages/programmes.html" class="mobile-nav-item text-white text-lg font-medium hover:text-gray-200 transition py-3">Programmes</a>
+                <a href="pages/admissions.html" class="mobile-nav-item text-white text-lg font-medium hover:text-gray-200 transition py-3">Admissions</a>
+                <a href="pages/frais.html" class="mobile-nav-item text-white text-lg font-medium hover:text-gray-200 transition py-3">Frais</a>
+                <a href="pages/bibliotheque.html" class="mobile-nav-item text-white text-lg font-medium hover:text-gray-200 transition py-3">Bibliothèque</a>
+                <a href="pages/publications.html" class="mobile-nav-item text-white text-lg font-medium hover:text-gray-200 transition py-3">Publications</a>
+                <div class="pt-4 space-y-3">
+                    <a href="https://admission.upl-univ.ac" target="_blank" rel="noopener noreferrer" class="block text-center text-white text-base font-medium px-4 py-2 bg-white/10 border border-white/30 hover:bg-white/20">Admissions 2026</a>
+                    <a href="pages/portail.html" class="block text-center text-white text-base font-medium px-4 py-2 bg-white/20 border border-white/30 hover:bg-white/30">Portail</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main id="main-content" class="min-w-0 overflow-x-hidden">
+        <section id="hero" class="relative min-h-[100dvh] sm:min-h-[85vh] md:min-h-[90vh] flex items-center justify-center overflow-hidden pb-16 sm:pb-12 pt-28 sm:pt-32 md:pt-36" data-nav-color="transparent" aria-label="Section principale">
+            <div class="absolute inset-0 hero-image-wrap">
+                <img src="https://upl-univ.ac/assets/img/people/imageprincipale.jpeg" alt="" class="hero-image" decoding="async" aria-hidden="true">
+            </div>
+            <div class="absolute inset-0 hero-gradient-overlay" aria-hidden="true"></div>
+            <div class="relative z-10 w-full max-w-4xl mx-auto px-5 sm:px-8 text-center hero-content">
+                <p class="hero-eyebrow">
+                    Excellence académique
+                </p>
+                <span class="hero-rule" aria-hidden="true"></span>
+                <h1 class="hero-title">
+                    Formons les leaders de demain
+                </h1>
+                <h2 class="hero-subtitle">
+                    valeurs chrétiennes
+                </h2>
+                <p class="hero-quote">
+                    "Vous connaîtrez la vérité, et la vérité vous affranchira."
+                </p>
+                <div class="hero-cta">
+                    <a href="pages/programmes.html" class="btn-primary-hero">
+                        Découvrir nos programmes
+                    </a>
+                    <a href="pages/visite.html" class="u3d-tour-cta">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/></svg>
+                        Visiter l'UPL en 3D
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="programmes" class="py-12 sm:py-16 md:py-20 bg-white" data-nav-color="white">
+            <div class="max-w-7xl mx-auto px-3 sm:px-4 md:px-6">
+                <div class="mb-8 sm:mb-10 md:mb-12 section-title">
+                    <h2 class="text-xl sm:text-2xl md:text-3xl font-semibold text-gray-900 mb-3 tracking-tight">
+                        Nos facultés
+                    </h2>
+                    <div class="section-line mt-2"></div>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-3 sm:px-4 md:px-6">
+                <!-- Conteneur principal avec sidebar à droite -->
+                <div class="flex flex-col lg:flex-row gap-4 lg:gap-4 min-w-0 lg:items-stretch">
+                    <!-- Grille Bento/Mosaic des programmes + panneaux jaunes -->
+                    <div class="flex-1 min-w-0">
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+                            <!-- Économie - Grande tuile -->
+                            <a href="pages/facultes/economie.html" class="group relative overflow-hidden md:col-span-1 lg:row-span-2 block">
+                                <div class="relative h-56 sm:h-64 md:h-full min-h-[220px] sm:min-h-[260px] lg:min-h-[280px] overflow-hidden bg-transparent">
+                                    <img src="https://upl-univ.ac/assets/img/people/people_facultés/eco.png" class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]" alt="Économie">
+                                </div>
+                            </a>
+
+                            <!-- Polytechnique -->
+                            <a href="pages/facultes/polytechnique.html" class="group relative overflow-hidden block">
+                                <div class="relative h-44 sm:h-48 md:h-44">
+                                    <img src="https://upl-univ.ac/assets/img/people/people_facultés/Polytechnique.png" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" alt="Polytechnique">
+
+                                </div>
+                            </a>
+
+                            <!-- École d'architecture -->
+                            <a href="pages/facultes/architecture.html" class="group relative overflow-hidden block">
+                                <div class="relative h-44 sm:h-48 md:h-44">
+                                    <img src="https://upl-univ.ac/assets/img/people/people_facultés/architecture.png" class="absolute inset-0 w-full h-full object-contain object-center transition-transform duration-500 group-hover:scale-[1.03]" alt="Architecture">
+                                </div>
+                            </a>
+
+                            <!-- SIC -->
+                            <a href="pages/facultes/sic.html" class="group relative overflow-hidden block">
+                                <div class="relative h-44 sm:h-48 md:h-44">
+                                    <img src="https://upl-univ.ac/assets/img/people/people_facultés/Communication.png" class="absolute inset-0 w-full h-full object-contain object-center transition-transform duration-500 group-hover:scale-[1.03]" alt="SIC">
+
+                                </div>
+                            </a>
+
+                            <!-- Lettres -->
+                            <a href="pages/facultes/langues-affaires.html" class="group relative overflow-hidden block">
+                                <div class="relative h-44 sm:h-48 md:h-44">
+                                    <img src="https://upl-univ.ac/assets/img/people/people_facultés/Lettre.png" class="absolute inset-0 w-full h-full object-contain object-center transition-transform duration-500 group-hover:scale-[1.03]" alt="Lettres">
+
+                                </div>
+                            </a>
+
+                            <!-- Théologies -->
+                            <a href="pages/facultes/theologie.html" class="group relative overflow-hidden block">
+                                <div class="relative h-44 sm:h-48 md:h-44">
+                                    <img src="https://upl-univ.ac/assets/img/people/people_facultés/Theologie.png" class="absolute inset-0 w-full h-full object-contain object-center transition-transform duration-500 group-hover:scale-[1.03]" alt="Théologies">
+
+                                </div>
+                            </a>
+
+                            <!-- Faculté de droit -->
+                            <a href="pages/facultes/droit.html" class="group relative overflow-hidden block">
+                                <div class="relative h-44 sm:h-48 md:h-44">
+                                    <img src="https://upl-univ.ac/assets/img/people/people_facultés/Droit.png" class="absolute inset-0 w-full h-full object-contain object-center transition-transform duration-500 group-hover:scale-[1.03]" alt="Droit">
+
+                                </div>
+                            </a>
+
+                            <!-- Sciences informatiques -->
+                            <a href="pages/facultes/sciences-informatiques.html" class="group relative overflow-hidden block">
+                                <div class="relative h-44 sm:h-48 md:h-44">
+                                    <img src="https://upl-univ.ac/assets/img/people/people_facultés/informatique.png" class="absolute inset-0 w-full h-full object-contain object-center transition-transform duration-500 group-hover:scale-[1.03]" alt="Sciences informatiques">
+
+                                </div>
+                            </a>
+                        </div>
+
+                        <!-- Trois panneaux jaunes -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 mt-3 sm:mt-4">
+                            <div class="bg-yellow-400 text-gray-900 p-5 sm:p-6 md:p-8 hover:bg-yellow-500 transition-colors cursor-pointer">
+                                <h3 class="text-base md:text-lg font-bold mb-2">Engagement communautaire</h3>
+                                <p class="text-sm opacity-80">Agir pour et avec les communautés locales.</p>
+                            </div>
+                            <div class="bg-yellow-400 text-gray-900 p-5 sm:p-6 md:p-8 hover:bg-yellow-500 transition-colors cursor-pointer">
+                                <h3 class="text-base md:text-lg font-bold mb-2">Développement durable</h3>
+                                <p class="text-sm opacity-80">Nos actions inspirent un mode de vie responsable.</p>
+                            </div>
+                            <div class="bg-upl text-white p-5 sm:p-6 md:p-8 hover:opacity-90 transition-colors cursor-pointer">
+                                <h3 class="text-base md:text-lg font-bold mb-2">Excellence académique</h3>
+                                <p class="text-sm opacity-90">Formation de qualité pour les leaders de demain.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sidebar Formation fine à droite sur toute la hauteur -->
+                    <aside class="hidden lg:flex flex-shrink-0">
+                        <div class="sidebar-formations h-full flex items-center justify-center py-3 px-2 w-8">
+                            <div class="transform -rotate-90 whitespace-nowrap">
+                                <span class="sidebar-formations-text text-xs font-bold text-inherit tracking-widest">FORMATIONS</span>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <section id="recherche" class="py-12 md:py-24 bg-white" data-nav-color="white">
+            <div class="max-w-6xl mx-auto px-3 sm:px-4 md:px-6 grid md:grid-cols-2 gap-8 md:gap-16 items-center">
+                <div class="order-2 md:order-1 min-w-0">
+                    <img src="https://upl-univ.ac/assets/img/content/tech-support-expert-wearing-headphones-doing-checkup-ai-systems.jpg" class="w-full max-h-[280px] sm:max-h-none object-cover md:object-center border border-gray-200 rounded-xl" alt="Recherche UPL">
+                </div>
+                <div class="order-1 md:order-2">
+                    <h2 class="text-2xl md:text-3xl lg:text-4xl font-extrabold text-upl mb-4 md:mb-6 leading-tight">Recherche au service du développement</h2>
+                    <p class="text-base md:text-lg lg:text-xl text-gray-600 mb-6 md:mb-8">Nos chercheurs contribuent au développement durable de la RDC et de l'Afrique centrale à travers des projets innovants et des partenariats stratégiques.
+                    </p>
+                    <a href="pages/projets.html" class="btn-upl inline-block px-6 md:px-8 py-2.5 md:py-3 text-sm md:text-base">Voir nos projets</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="nouvelles" class="py-16 md:py-24 bg-gray-50" data-nav-color="white">
+            <div class="max-w-7xl mx-auto px-4 md:px-6">
+                <div class="text-center mb-12 md:mb-16 section-title">
+                    <h2 class="text-3xl md:text-4xl lg:text-5xl font-light text-gray-900 mb-4 tracking-tight">
+                        Calendrier des événements
+                    </h2>
+                    <div class="section-line mx-auto mt-3"></div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 mb-12">
+                    <div class="event-card group bg-white">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="https://upl-univ.ac/assets/img/people/image.jpg" class="w-full h-full object-cover" alt="Portes ouvertes">
+                            <div class="event-date-badge absolute top-4 left-4 px-4 py-2">
+                                <div class="text-xs font-semibold uppercase tracking-wide">Février</div>
+                                <div class="text-2xl font-bold">07</div>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-semibold text-lg mb-3 text-gray-900">Portes ouvertes - sur le campus</h3>
+                            <p class="text-sm text-gray-600 mb-4">Découvrez notre campus et rencontrez notre communauté universitaire.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 text-xs bg-blue-50 text-upl rounded-full font-medium border border-blue-100">Rencontrez UPL</span>
+                                <span class="px-3 py-1 text-xs bg-gray-50 text-gray-700 rounded-full font-medium border border-gray-200">Futurs étudiants</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="event-card group bg-white">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="https://upl-univ.ac/assets/img/content/Examens-112-of-123-1024x681.jpg" class="w-full h-full object-cover" alt="Dates importantes">
+                            <div class="event-date-badge absolute top-4 left-4 px-4 py-2 bg-white/90 text-gray-900 border border-gray-200">
+                                <div class="text-xs font-semibold uppercase tracking-wide">Janvier</div>
+                                <div class="text-2xl font-bold">15</div>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-semibold text-lg mb-3 text-gray-900">Date limite d'admission</h3>
+                            <p class="text-sm text-gray-600 mb-4">Demandes d'admission à la session d'automne 2026 pour les candidatures universitaires.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 text-xs bg-amber-50 text-amber-800 rounded-full font-medium border border-amber-200">Dates importantes</span>
+                                <span class="px-3 py-1 text-xs bg-gray-50 text-gray-700 rounded-full font-medium border border-gray-200">Calendrier</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="event-card group bg-white">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="https://upl-univ.ac/assets/img/content/20250401-_UPL1485-2048x1363.jpg" class="w-full h-full object-cover" alt="Formation droit d'auteur">
+                            <div class="event-date-badge absolute top-4 left-4 px-4 py-2">
+                                <div class="text-xs font-semibold uppercase tracking-wide">Janvier</div>
+                                <div class="text-2xl font-bold">15</div>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-semibold text-lg mb-3 text-gray-900">Le droit d'auteur et l'enseignement</h3>
+                            <p class="text-sm text-gray-600 mb-4">Suis-je sur la bonne voie? Formation sur les aspects légaux de l'enseignement.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 text-xs bg-purple-50 text-purple-700 rounded-full font-medium border border-purple-200">Formation</span>
+                                <span class="px-3 py-1 text-xs bg-gray-50 text-gray-700 rounded-full font-medium border border-gray-200">Bibliothèque</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="event-card group bg-white">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="https://upl-univ.ac/assets/img/content/tech-support-expert-wearing-headphones-doing-checkup-ai-systems.jpg" class="w-full h-full object-cover" alt="Introduction à l'IA">
+                            <div class="event-date-badge absolute top-4 left-4 px-4 py-2">
+                                <div class="text-xs font-semibold uppercase tracking-wide">Janvier</div>
+                                <div class="text-2xl font-bold">15</div>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-semibold text-lg mb-3 text-gray-900">Introduction à l'IA</h3>
+                            <p class="text-sm text-gray-600 mb-4">Entrer dans la boite noire: démystifier le fonctionnement de l'intelligence artificielle.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 text-xs bg-green-50 text-green-700 rounded-full font-medium border border-green-200">Technologie</span>
+                                <span class="px-3 py-1 text-xs bg-gray-50 text-gray-700 rounded-full font-medium border border-gray-200">Formation</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="pages/evenements.html" class="btn-outline-upl px-8 py-4 text-center">Tous les événements</a>
+                    <a href="pages/evenements.html#webdiffusions" class="btn-outline-upl px-8 py-4 text-center">Toutes les webdiffusions</a>
+                </div>
+            </div>
+        </section>
+        <section id="passerelles" class="passerelles-section" data-nav-color="dark" aria-label="Accès rapide">
+            <div class="max-w-7xl mx-auto px-4 md:px-6 py-16 md:py-24">
+                <div class="passerelles-header mb-10 md:mb-14">
+                    <p class="passerelles-eyebrow">Accès rapide</p>
+                    <h2 class="passerelles-title">Votre prochain pas</h2>
+                    <p class="passerelles-lead">
+                        Trois portes d'entrée vers la vie universitaire à l'UPL.
+                    </p>
+                </div>
+                <div class="passerelles-grid">
+                    <a href="pages/admissions.html" class="passerelle-link">
+                        <span class="passerelle-index" aria-hidden="true">01</span>
+                        <span class="passerelle-body">
+                            <span class="passerelle-label">Candidater</span>
+                            <span class="passerelle-desc">Inscriptions licence et master — session 2026</span>
+                        </span>
+                        <span class="passerelle-arrow" aria-hidden="true">→</span>
+                    </a>
+                    <a href="pages/programmes.html" class="passerelle-link">
+                        <span class="passerelle-index" aria-hidden="true">02</span>
+                        <span class="passerelle-body">
+                            <span class="passerelle-label">Explorer les programmes</span>
+                            <span class="passerelle-desc">Facultés, filières et plans de cours</span>
+                        </span>
+                        <span class="passerelle-arrow" aria-hidden="true">→</span>
+                    </a>
+                    <a href="pages/portail.html" class="passerelle-link">
+                        <span class="passerelle-index" aria-hidden="true">03</span>
+                        <span class="passerelle-body">
+                            <span class="passerelle-label">Accéder au portail</span>
+                            <span class="passerelle-desc">Espaces étudiant, enseignant et décanat</span>
+                        </span>
+                        <span class="passerelle-arrow" aria-hidden="true">→</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter (avant le footer) -->
+        <section class="newsletter-section py-12 md:py-16" data-nav-color="dark" aria-label="Newsletter">
+            <div class="max-w-4xl mx-auto px-4 md:px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-light text-white mb-4 tracking-tight">Restez informé</h2>
+                <p class="text-lg text-white/90 mb-8 max-w-2xl mx-auto">
+                    Abonnez-vous à notre newsletter pour recevoir les dernières actualités, événements et informations de l'UPL.
+                </p>
+                <form id="newsletter-form" class="max-w-md mx-auto flex flex-col sm:flex-row gap-3">
+                    <input type="email" id="newsletter-email" required placeholder="Votre adresse email" class="newsletter-input flex-1 px-6 py-3.5 text-gray-900" aria-label="Adresse email pour la newsletter" aria-required="true">
+                    <button type="submit" class="bg-white text-upl px-8 py-3.5 font-semibold hover:bg-gray-100 border border-gray-200">
+                        S'abonner
+                    </button>
+                </form>
+                <div id="newsletter-success" class="hidden mt-4 text-green-200">Merci pour votre abonnement !</div>
+                <div id="newsletter-error" class="hidden mt-4 text-red-200">Une erreur s'est produite. Veuillez réessayer.</div>
+            </div>
+        </section>
+
+        <footer id="footer" class="footer-main bg-white text-gray-900" data-nav-color="white">
+            <div class="max-w-7xl mx-auto px-4 md:px-6 py-12 md:py-16">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12">
+                    <!-- Colonne gauche - Contact -->
+                    <div class="lg:col-span-4">
+                        <div class="flex items-start mb-4">
+                            <svg class="w-5 h-5 text-amber-600 mr-2 mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd"
+                  d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
+                  clip-rule="evenodd" />
+              </svg>
+                            <div>
+                                <h4 class="font-bold text-lg md:text-xl mb-2">Université Protestante de Lubumbashi</h4>
+                                <p class="text-sm md:text-base text-gray-700 mb-2">2179, Av. 30 Juin Coin Kimbangu</p>
+                                <p class="text-sm md:text-base text-gray-700 mb-4">C/Lubumbashi, Haut-Katanga, RDC</p>
+                                <p class="text-sm md:text-base text-gray-700 mb-2">Téléphone: <a href="tel:+243999804055" class="hover:underline">+243 99 980 4055</a></p>
+                                <p class="text-sm md:text-base text-gray-700">Email: <a href="mailto:info@upl-univ.ac" class="hover:underline">info@upl-univ.ac</a></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Colonnes de liens -->
+                    <div class="lg:col-span-6 grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+                        <div>
+                            <h5 class="font-bold text-sm md:text-base mb-3">UPL Login</h5>
+                            <ul class="text-xs md:text-sm space-y-2 text-gray-700">
+                                <li><a href="https://etudiant.upl-univ.ac/login" target="_blank" rel="noopener noreferrer" class="hover:underline">Espace étudiant</a></li>
+                                <li><a href="https://enseignant.upl-univ.ac/login" target="_blank" rel="noopener noreferrer" class="hover:underline">Enseignant</a></li>
+                                <li><a href="https://etudiant.upl-univ.ac/login" target="_blank" rel="noopener noreferrer" class="hover:underline">Administration</a></li>
+                                <li><a href="pages/portail.html" class="hover:underline">Portail décanat</a></li>
+                                <li><a href="https://upl-univ.ac/webmail/" target="_blank" rel="noopener noreferrer" class="hover:underline">Webmail</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-sm md:text-base mb-3">Admissions</h5>
+                            <ul class="text-xs md:text-sm space-y-2 text-gray-700">
+                                <li><a href="pages/admissions.html" class="hover:underline">Orientation & Inscription</a></li>
+                                <li><a href="pages/frais.html" class="hover:underline">Frais de scolarité</a></li>
+                                <li><a href="pages/admissions.html" class="hover:underline">Documents</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-sm md:text-base mb-3">À propos</h5>
+                            <ul class="text-xs md:text-sm space-y-2 text-gray-700">
+                                <li><a href="pages/a-propos.html" class="hover:underline">Notre Histoire</a></li>
+                                <li><a href="pages/a-propos.html" class="hover:underline">Comité de gestion</a></li>
+                                <li><a href="pages/a-propos.html" class="hover:underline">Infrastructures</a></li>
+                                <li><a href="pages/bibliotheque.html" class="hover:underline">Bibliothèque</a></li>
+                                <li><a href="pages/publications.html" class="hover:underline">Publications</a></li>
+                                <li><a href="pages/projets.html" class="hover:underline">Nos Projets</a></li>
+                                <li><a href="pages/evenements.html" class="hover:underline">Événements</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-sm md:text-base mb-3 text-amber-600">MESURES D'URGENCE</h5>
+                            <p class="text-xs md:text-sm text-gray-700">Composer le <a href="tel:+243999804055" class="hover:underline">+243 99 980 4055</a></p>
+                        </div>
+                    </div>
+
+                    <!-- Colonne droite - Réseaux sociaux et logo -->
+                    <div class="lg:col-span-2">
+                        <h5 class="font-bold text-sm mb-3">Suivez-nous</h5>
+                        <div class="flex space-x-3 mb-4">
+                            <a href="https://web.facebook.com/OfficielUPL/?_rdc=1&_rdr#" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-10 h-10 bg-gray-900 rounded-full flex items-center justify-center text-white hover:bg-blue-600 transition"> <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+                            <a href="https://www.linkedin.com/school/upl-univ/posts/?feedView=all" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-10 h-10 bg-gray-900 rounded-full flex items-center justify-center text-white hover:bg-blue-700 transition">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+                            <a href="https://www.instagram.com/officiel_upl/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 bg-gray-900 rounded-full flex items-center justify-center text-white hover:bg-pink-600 transition"> <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+                        </div>
+                        <a href="pages/contact.html" class="btn-upl inline-block px-6 py-2.5 text-sm">Des questions?</a>
+                        <div class="mt-6">
+                            <p class="text-sm text-gray-700 mb-2">Ville de Lubumbashi</p>
+                            <img src="https://upl-univ.ac/assets/img/ui/logo.png" alt="Logo UPL" class="h-16 w-16 md:h-20 md:w-20">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bar py-4 px-4 md:px-6">
+                <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-xs md:text-sm space-y-2 md:space-y-0">
+                    <div class="flex flex-col md:flex-row flex-wrap justify-center md:justify-start gap-2 md:gap-4 text-center md:text-left">
+                        <span>© 2026 Université Protestante de Lubumbashi</span>
+                        <span class="hidden md:inline">|</span>
+                        <span>Tous droits réservés</span>
+                        <span class="hidden md:inline">|</span>
+                        <a href="pages/mentions-legales.html" class="hover:underline">Conditions générales d'utilisation</a>
+                        <span class="hidden md:inline">|</span>
+                        <a href="pages/politique-confidentialite.html" class="hover:underline">Confidentialité</a>
+                        <span class="hidden md:inline">|</span>
+                        <a href="pages/mentions-legales.html" class="hover:underline">Mentions légales</a>
+                        <span class="hidden md:inline">|</span>
+                        <a href="pages/sitemap.html" class="hover:underline">Plan du site</a>
+                        <span class="hidden md:inline">|</span>
+                        <span class="text-gray-400">DÉCRET N°06/0106 DU 12 JUIN 2006</span>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <script src="assets/js/main.js?v=2"></script>
+    <script src="assets/js/translations.js"></script>
+    <script src="assets/js/newsletter.js?v=4"></script>
+
+    <script type="module" src="assets/js/upl-3d.js?v=6"></script>
+</body>
+
+</html>
