@@ -8,17 +8,20 @@ La page [`pages/visite.html`](pages/visite.html) fait entrer le visiteur dans l'
 
 1. Le campus vu du ciel (vidéo de drone)
 2. Le bâtiment de l'université, entrée principale
-3. La bibliothèque
-4. Les salles d'examen
-5. L'auditorium
-6. Le studio de la faculté d'Information et Communication
-7. Les huit facultés, en cercle autour du visiteur (chaque affiche ouvre la page de la faculté)
-8. La remise des diplômes
-9. Venir à l'UPL : adresse et carte
+3. La cour et les galeries (avec deux vues du ciel)
+4. La bibliothèque
+5. L'amphithéâtre, pendant un cours de la Faculté de Droit
+6. Les salles d'examen
+7. L'auditorium et le discours du Recteur
+8. Le studio de la faculté d'Information et Communication
+9. Les huit facultés, en cercle autour du visiteur (chaque affiche ouvre la page de la faculté)
+10. La vie à l'UPL : treize scènes réelles en cercle autour du visiteur
+11. La remise des diplômes
+12. Venir à l'UPL : adresse et carte
 
 On regarde autour de soi en glissant la souris ou le doigt (ou avec les flèches du clavier), on passe d'un lieu à l'autre avec les boutons, et la **visite guidée** enchaîne les lieux toute seule. Des points dorés donnent des informations sur place. Chaque lieu a son adresse (`visite.html#bibliotheque`, `#facultes`, `#venir`…). Un bouton « Visite virtuelle » mène à la visite depuis toutes les pages.
 
-Les photos de la visite viennent du site officiel et sont copiées dans `assets/img/visite/`, car le site d'origine ne permet pas de les charger dans une scène 3D.
+Les images de la visite (`assets/img/visite/`) sont toutes réelles : les photos publiées sur le site officiel, et des images tirées des vidéos de l'UPL (campus, cours, studio, remise des diplômes). Elles sont copiées dans le projet, car le site d'origine ne permet pas de les charger dans une scène 3D.
 
 ## Ce qui a été ajouté
 

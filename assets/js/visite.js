@@ -37,8 +37,21 @@ const STATIONS = [
         link: ['Voir les infrastructures', 'a-propos.html'],
     },
     {
+        id: 'cour', kicker: 'Sur le campus', title: 'La cour et les galeries',
+        media: { image: 'campus-cour', aspect: 1024 / 495, arc: 140 },
+        panels: [{ image: 'drone-monument', aspect: 1024 / 576, side: -1.7 }, { image: 'drone-jardin', aspect: 1024 / 576, side: 1.7 }],
+        text: "Entre deux cours, les étudiants se retrouvent dans les galeries et les jardins du campus. Vu d'en haut, le monument et les allées au centre de la cour.",
+        facts: [['2500+', 'étudiants'], ['Jardins', 'et galeries couvertes']],
+        pins: [
+            { u: .3, v: .45, label: 'Les galeries couvertes', text: "Des passages couverts relient les bâtiments : on y attend le début des cours à l'abri du soleil." },
+            { u: .72, v: .55, label: 'Entre deux cours', text: 'Les étudiants circulent entre les salles, les bureaux des facultés et les espaces verts.' },
+        ],
+        link: ['La vie étudiante', 'vie-etudiante.html'],
+    },
+    {
         id: 'bibliotheque', kicker: 'Centre de ressources', title: 'La bibliothèque',
         media: { image: 'bibliotheque', aspect: 1600 / 1064, arc: 124 },
+        panels: [{ image: 'biblio-etudiantes', aspect: 1024 / 495, side: 1.75 }],
         text: "Un lieu de travail et de lecture ouvert à tous les étudiants, avec des espaces de travail individuels et en groupe.",
         facts: [['5000+', 'ouvrages'], ['8h – 18h', 'du lundi au vendredi'], ['9h – 13h', 'le samedi']],
         pins: [
@@ -47,6 +60,18 @@ const STATIONS = [
             { u: .86, v: .3, label: 'Ressources numériques', text: 'Bases de données en ligne, revues électroniques et Wi-Fi gratuit pour soutenir vos recherches.' },
         ],
         link: ['Accéder à la bibliothèque', 'bibliotheque.html'],
+    },
+    {
+        id: 'amphi', kicker: 'En cours', title: 'L\'amphithéâtre',
+        media: { image: 'amphi-droit', aspect: 1024 / 495, arc: 140 },
+        panels: [{ image: 'grand-amphi', aspect: 1024 / 495, side: -1.75 }, { image: 'plaidoirie', aspect: 1024 / 495, side: 1.75 }],
+        text: "Un cours de la Faculté de Droit dans l'un des grands amphithéâtres de l'UPL : salles lumineuses, ventilées, avec des centaines de places.",
+        facts: [['Licence', 'et Master'], ['Droit', 'privé, public, économique']],
+        pins: [
+            { u: .42, v: .42, label: 'L\'enseignant', text: "Les cours sont donnés par plus de 30 enseignants chercheurs de l'université." },
+            { u: .5, v: .78, label: 'Les étudiants', text: 'Chaque promotion suit ses cours ensemble dans ces grandes salles.' },
+        ],
+        link: ['Découvrir la Faculté de Droit', 'facultes/droit.html'],
     },
     {
         id: 'examens', kicker: 'Vie académique', title: 'Une session d\'examens',
@@ -61,6 +86,7 @@ const STATIONS = [
     {
         id: 'auditorium', kicker: 'Rencontres', title: 'L\'auditorium',
         media: { image: 'auditorium', aspect: 703 / 434, arc: 128 },
+        panels: [{ image: 'recteur-discours', aspect: 1200 / 798, side: 1.75 }],
         text: "Le Recteur de l'UPL s'adresse à la communauté universitaire réunie dans l'auditorium.",
         facts: [['"Former aujourd\'hui,', 'bâtir l\'avenir de demain !"']],
         pins: [
@@ -72,6 +98,7 @@ const STATIONS = [
     {
         id: 'studio', kicker: 'Faculté des Sciences de l\'Information et Communication', title: 'Le studio',
         media: { video: 'studio-sic', aspect: 1024 / 576, arc: 150 },
+        panels: [{ image: 'sic-camera', aspect: 1024 / 495, side: -1.75 }, { image: 'sic-montage', aspect: 1024 / 495, side: 1.75 }],
         text: "Les étudiants en communication apprennent sur du vrai matériel : studio, régie et salles équipées. Journalisme, médias et communication digitale.",
         facts: [['Journalisme', 'et médias numériques'], ['Communication', 'digitale']],
         link: ['Découvrir la faculté', 'facultes/sic.html'],
@@ -91,6 +118,27 @@ const STATIONS = [
         text: "Tournez-vous : les huit facultés de l'UPL vous entourent. Cliquez sur une faculté pour découvrir ses programmes.",
         facts: [['8', 'facultés'], ['95%', 'taux d\'insertion']],
         link: ['Tous les programmes', 'programmes.html'],
+    },
+    {
+        id: 'galerie', kicker: 'En images', title: 'La vie à l\'UPL',
+        ring: [
+            { image: 'drone-jardin', aspect: 1024 / 576, name: 'La cour vue du ciel', sub: 'Les jardins et les allées au centre du campus.' },
+            { image: 'grad-duo', aspect: 576 / 1024, name: 'Promotion 2024', sub: 'Deux diplômés de la Faculté des Sciences Économiques.' },
+            { image: 'salle-cours', aspect: 1024 / 495, name: 'Une salle équipée', sub: 'Tableau et écran interactif : les salles de cours sont modernes.' },
+            { image: 'grad-sourire', aspect: 576 / 1024, name: 'Le jour J', sub: 'La joie des diplômés le jour de la collation des grades.' },
+            { image: 'drone-tentes', aspect: 1024 / 576, name: 'Jour de cérémonie', sub: 'Les familles se rassemblent sous les tentes dressées sur le campus.' },
+            { image: 'diplome-eco', aspect: 1024 / 495, name: 'Diplômé en économie', sub: 'Toge et étole aux couleurs de la faculté.' },
+            { image: 'grad-podium', aspect: 576 / 1024, name: 'La collation des grades', sub: 'Les diplômés devant le podium des autorités académiques.' },
+            { image: 'drone-batiments', aspect: 1024 / 576, name: 'Les bâtiments', sub: 'Les blocs de salles de cours et les bureaux des facultés.' },
+            { image: 'grad-amies', aspect: 576 / 1024, name: 'Entre amies', sub: 'Des diplômées fêtent la fin de leurs études.' },
+            { image: 'diplomes-rang', aspect: 1024 / 495, name: 'La Faculté de Droit', sub: 'Les nouveaux diplômés en droit, en rang avec leur diplôme.' },
+            { image: 'grad-fier', aspect: 576 / 1024, name: 'Fierté', sub: 'Un diplômé avec la rosette de l\'UPL.' },
+            { image: 'drone-monument', aspect: 1024 / 576, name: 'Le monument', sub: 'Le monument au centre de la cour, entouré des drapeaux.' },
+            { image: 'grad-cortege', aspect: 576 / 1024, name: 'Le cortège', sub: 'Les diplômés défilent dans la cour pavée.' },
+        ],
+        text: "Tournez-vous : treize scènes réelles de la vie à l'UPL vous entourent. Cliquez sur une image pour en savoir plus.",
+        facts: [['2500+', 'étudiants'], ['8', 'facultés']],
+        link: ['La vie étudiante', 'vie-etudiante.html'],
     },
     {
         id: 'diplomes', kicker: 'L\'aboutissement', title: 'La remise des diplômes',
@@ -317,9 +365,18 @@ async function buildRoom(i) {
     }
     if (s.panels) {
         for (const p of s.panels) {
-            const { texture, video } = videoTexture(p.video);
-            room.videos.push(video);
-            const panel = framedPanel(texture, 1.6, 2.84);
+            let texture, w, h;
+            if (p.video) {
+                const v = videoTexture(p.video);
+                texture = v.texture;
+                room.videos.push(v.video);
+                w = 1.6; h = 2.84;
+            } else {
+                texture = await loadTexture(p.image);
+                // photo en paysage ou en portrait, à taille comparable
+                if (p.aspect >= 1) { w = 2.7; h = w / p.aspect; } else { h = 2.84; w = h * p.aspect; }
+            }
+            const panel = framedPanel(texture, w, h);
             const a = p.side * .62;
             panel.position.set(Math.sin(a) * -5.2, EYE - .1, -Math.cos(a) * 5.2);
             panel.lookAt(0, EYE, 0);
@@ -329,17 +386,26 @@ async function buildRoom(i) {
         }
     }
     if (s.ring) {
-        const n = s.ring.length, radius = 6.6;
+        const n = s.ring.length;
+        const mixed = s.ring.some(f => f.aspect);
+        const radius = mixed ? 7.2 : 6.6;
         const textures = await Promise.all(s.ring.map(f => loadTexture(f.image)));
         s.ring.forEach((f, k) => {
             const a = (k / n) * Math.PI * 2;
-            const panel = framedPanel(textures[k], 4.2, 4.2 * 578 / 1280);
-            panel.position.set(Math.sin(a) * -radius, EYE + (k % 2 ? .35 : -.35), -Math.cos(a) * radius);
+            const aspect = f.aspect || 1280 / 578;
+            let w, h;
+            if (!mixed) { w = 4.2; h = w / aspect; }
+            else if (aspect >= 1) { w = 3; h = w / aspect; }
+            else { h = 2.7; w = h * aspect; }
+            const panel = framedPanel(textures[k], w, h);
+            const lift = mixed ? 0 : (k % 2 ? .35 : -.35);
+            panel.position.set(Math.sin(a) * -radius, EYE + lift, -Math.cos(a) * radius);
             panel.lookAt(0, panel.position.y, 0);
             panel.userData = { href: f.href, float: k % 2 ? 1 : -1 };
-            panel.children.forEach(c => { track(c.material); c.userData.href = f.href; room.clickables.push(c); });
+            const info = { label: f.name, text: f.sub };
+            panel.children.forEach(c => { track(c.material); c.userData.href = f.href; c.userData.info = info; room.clickables.push(c); });
             room.group.add(panel);
-            room.pins.push({ label: f.name, text: f.sub, href: f.href, pos: panel.position.clone().setY(panel.position.y - 1.25) });
+            room.pins.push({ label: f.name, text: f.sub, href: f.href, pos: panel.position.clone().setY(panel.position.y - h / 2 - .3) });
         });
         room.yawLimit = Infinity;
         bottom = EYE - 3.2;
@@ -413,7 +479,9 @@ function pick(e) {
     const p = new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     raycaster.setFromCamera(p, camera);
     const hit = raycaster.intersectObjects(active.clickables, false)[0];
-    if (hit && hit.object.userData.href) location.href = hit.object.userData.href;
+    if (!hit) return;
+    if (hit.object.userData.href) location.href = hit.object.userData.href;
+    else if (hit.object.userData.info) openTip(hit.object.userData.info, ui.canvas);
 }
 
 /* ---------- points d'information (boutons qui suivent la scène) ---------- */
