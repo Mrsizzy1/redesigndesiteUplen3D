@@ -21,7 +21,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/css/style.css">
-    <link rel="stylesheet" href="../assets/css/upl-3d.css?v=9">
+    <link rel="stylesheet" href="../assets/css/upl-3d.css?v=11">
 </head>
 
 <body class="bg-white" data-page="galerie">
@@ -87,6 +87,224 @@
         <div class="relative z-10 text-center text-white px-4">
             <h1 class="text-3xl md:text-4xl lg:text-5xl font-semibold mb-3 tracking-tight">Galerie</h1>
             <p class="text-lg md:text-xl text-gray-100 max-w-2xl mx-auto">Découvrez la vie à l'UPL en images</p>
+        </div>
+    </section>
+
+    <section id="photos" class="py-16 md:py-24 bg-white" data-nav-color="white">
+        <div class="max-w-7xl mx-auto px-4 md:px-6">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl md:text-4xl font-light text-gray-900 mb-4 tracking-tight">La vie à l'UPL en photos</h2>
+                <div class="w-24 h-0.5 bg-upl mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">Le campus, les cours, les cérémonies et la vie étudiante, en photos réelles. Choisissez un thème, puis cliquez sur une photo pour l'agrandir.</p>
+            </div>
+            <div class="u3d-filters" role="group" aria-label="Filtrer les photos par thème" data-filter-for="upl-photos">
+                <button type="button" class="u3d-chip" aria-pressed="true" data-filter="*">Toutes <span>32</span></button>
+                <button type="button" class="u3d-chip" aria-pressed="false" data-filter="campus">Campus <span>7</span></button>
+                <button type="button" class="u3d-chip" aria-pressed="false" data-filter="cours">Cours <span>9</span></button>
+                <button type="button" class="u3d-chip" aria-pressed="false" data-filter="ceremonies">Cérémonies <span>10</span></button>
+                <button type="button" class="u3d-chip" aria-pressed="false" data-filter="vie">Vie étudiante <span>6</span></button>
+            </div>
+            <p class="sr-only" aria-live="polite" data-filter-status></p>
+            <div id="upl-photos" class="u3d-masonry">
+                <figure class="u3d-photo" data-cat="campus">
+                    <a href="../assets/img/visite/facade.jpg" class="u3d-photo__link" data-lightbox="galerie" data-caption="Le bâtiment de l&#x27;université">
+                        <img src="../assets/img/visite/facade.jpg" alt="Le bâtiment de l&#x27;université" width="732" height="438" loading="lazy" decoding="async">
+                        <figcaption><span class="u3d-photo__tag">Campus</span><span class="u3d-photo__cap">Le bâtiment de l&#x27;université</span></figcaption>
+                    </a>
+                </figure>
+                <figure class="u3d-photo" data-cat="cours">
+                    <a href="../assets/img/visite/amphi-droit.jpg" class="u3d-photo__link" data-lightbox="galerie" data-caption="Un cours de droit dans l&#x27;amphithéâtre">
+                        <img src="../assets/img/visite/amphi-droit.jpg" alt="Un cours de droit dans l&#x27;amphithéâtre" width="1024" height="494" loading="lazy" decoding="async">
+                        <figcaption><span class="u3d-photo__tag">Cours</span><span class="u3d-photo__cap">Un cours de droit dans l&#x27;amphithéâtre</span></figcaption>
+                    </a>
+                </figure>
+                <figure class="u3d-photo" data-cat="ceremonies">
+                    <a href="../assets/img/visite/grad-sourire.jpg" class="u3d-photo__link" data-lightbox="galerie" data-caption="La joie des diplômés le jour de la collation des grades">
+                        <img src="../assets/img/visite/grad-sourire.jpg" alt="La joie des diplômés le jour de la collation des grades" width="576" height="1024" loading="lazy" decoding="async">
+                        <figcaption><span class="u3d-photo__tag">Cérémonies</span><span class="u3d-photo__cap">La joie des diplômés le jour de la collation des grades</span></figcaption>
+                    </a>
+                </figure>
+                <figure class="u3d-photo" data-cat="vie">
+                    <a href="../assets/img/visite/chapelle-accueil.jpg" class="u3d-photo__link" data-lightbox="galerie" data-caption="Journée d&#x27;accueil des étudiants de Master, à la chapelle">
+                        <img src="../assets/img/visite/chapelle-accueil.jpg" alt="Journée d&#x27;accueil des étudiants de Master, à la chapelle" width="640" height="640" loading="lazy" decoding="async">
+                        <figcaption><span class="u3d-photo__tag">Vie étudiante</span><span class="u3d-photo__cap">Journée d&#x27;accueil des étudiants de Master, à la chapelle</span></figcaption>
+                    </a>
+                </figure>
+                <figure class="u3d-photo" data-cat="campus">
+                    <a href="../assets/img/visite/drone-jardin.jpg" class="u3d-photo__link" data-lightbox="galerie" data-caption="Les jardins et les allées, vus du ciel">
+                        <img src="../assets/img/visite/drone-jardin.jpg" alt="Les jardins et les allées, vus du ciel" width="1024" height="576" loading="lazy" decoding="async">
+                        <figcaption><span class="u3d-photo__tag">Campus</span><span class="u3d-photo__cap">Les jardins et les allées, vus du ciel</span></figcaption>
+                    </a>
+                </figure>
+                <figure class="u3d-photo" data-cat="cours">
+                    <a href="../assets/img/visite/sic-camera.jpg" class="u3d-photo__link" data-lightbox="galerie" data-caption="Le studio de la Faculté des Sciences de l&#x27;Information et Communication">
+                        <img src="../assets/img/visite/sic-camera.jpg" alt="Le studio de la Faculté des Sciences de l&#x27;Information et Communication" width="1024" height="494" loading="lazy" decoding="async">
+                        <figcaption><span class="u3d-photo__tag">Cours</span><span class="u3d-photo__cap">Le studio de la Faculté des Sciences de l&#x27;Information et Communication</span></figcaption>
+                    </a>
+                </figure>
+                <figure class="u3d-photo" data-cat="ceremonies">
+                    <a href="../assets/img/visite/ceremonie.jpg" class="u3d-photo__link" data-lightbox="galerie" data-caption="La remise des diplômes">
+                        <img src="../assets/img/visite/ceremonie.jpg" alt="La remise des diplômes" width="1400" height="930" loading="lazy" decoding="async">
+                        <figcaption><span class="u3d-photo__tag">Cérémonies</span><span class="u3d-photo__cap">La remise des diplômes</span></figcaption>
+                    </a>
+                </figure>
+                <figure class="u3d-photo" data-cat="vie">
+                    <a href="../assets/img/visite/etudiantes-joie.jpg" class="u3d-photo__link" data-lightbox="galerie" data-caption="La joie des nouvelles étudiantes">
+                        <img src="../assets/img/visite/etudiantes-joie.jpg" alt="La joie des nouvelles étudiantes" width="640" height="640" loading="lazy" decoding="async">
+                        <figcaption><span class="u3d-photo__tag">Vie étudiante</span><span class="u3d-photo__cap">La joie des nouvelles étudiantes</span></figcaption>
+                    </a>
+                </figure>
+                <figure class="u3d-photo" data-cat="campus">
+                    <a href="../assets/img/visite/chapelle.jpg" class="u3d-photo__link" data-lightbox="galerie" data-caption="La chapelle de l&#x27;UPL">
+                        <img src="../assets/img/visite/chapelle.jpg" alt="La chapelle de l&#x27;UPL" width="1600" height="800" loading="lazy" decoding="async">
+                        <figcaption><span class="u3d-photo__tag">Campus</span><span class="u3d-photo__cap">La chapelle de l&#x27;UPL</span></figcaption>
+                    </a>
+                </figure>
+                <figure class="u3d-photo" data-cat="cours">
+                    <a href="../assets/img/visite/grand-amphi.jpg" class="u3d-photo__link" data-lightbox="galerie" data-caption="Le grand amphithéâtre">
+                        <img src="../assets/img/visite/grand-amphi.jpg" alt="Le grand amphithéâtre" width="1024" height="494" loading="lazy" decoding="async">
+                        <figcaption><span class="u3d-photo__tag">Cours</span><span class="u3d-photo__cap">Le grand amphithéâtre</span></figcaption>
+                    </a>
+                </figure>
+                <figure class="u3d-photo" data-cat="ceremonies">
+                    <a href="../assets/img/visite/grad-duo.jpg" class="u3d-photo__link" data-lightbox="galerie" data-caption="Deux diplômés de la Faculté des Sciences Économiques">
+                        <img src="../assets/img/visite/grad-duo.jpg" alt="Deux diplômés de la Faculté des Sciences Économiques" width="576" height="1024" loading="lazy" decoding="async">
+                        <figcaption><span class="u3d-photo__tag">Cérémonies</span><span class="u3d-photo__cap">Deux diplômés de la Faculté des Sciences Économiques</span></figcaption>
+                    </a>
+                </figure>
+                <figure class="u3d-photo" data-cat="vie">
+                    <a href="../assets/img/visite/recteur-discours.jpg" class="u3d-photo__link" data-lightbox="galerie" data-caption="Le Recteur s&#x27;adresse à la communauté universitaire">
+                        <img src="../assets/img/visite/recteur-discours.jpg" alt="Le Recteur s&#x27;adresse à la communauté universitaire" width="1200" height="798" loading="lazy" decoding="async">
+                        <figcaption><span class="u3d-photo__tag">Vie étudiante</span><span class="u3d-photo__cap">Le Recteur s&#x27;adresse à la communauté universitaire</span></figcaption>
+                    </a>
+                </figure>
+                <figure class="u3d-photo" data-cat="campus">
+                    <a href="../assets/img/visite/campus-cour.jpg" class="u3d-photo__link" data-lightbox="galerie" data-caption="La cour et les galeries">
+                        <img src="../assets/img/visite/campus-cour.jpg" alt="La cour et les galeries" width="1024" height="494" loading="lazy" decoding="async">
+                        <figcaption><span class="u3d-photo__tag">Campus</span><span class="u3d-photo__cap">La cour et les galeries</span></figcaption>
+                    </a>
+                </figure>
+                <figure class="u3d-photo" data-cat="cours">
+                    <a href="../assets/img/visite/plaidoirie.jpg" class="u3d-photo__link" data-lightbox="galerie" data-caption="Exercice de plaidoirie à la Faculté de Droit">
+                        <img src="../assets/img/visite/plaidoirie.jpg" alt="Exercice de plaidoirie à la Faculté de Droit" width="1024" height="494" loading="lazy" decoding="async">
+                        <figcaption><span class="u3d-photo__tag">Cours</span><span class="u3d-photo__cap">Exercice de plaidoirie à la Faculté de Droit</span></figcaption>
+                    </a>
+                </figure>
+                <figure class="u3d-photo" data-cat="ceremonies">
+                    <a href="../assets/img/visite/grad-podium.jpg" class="u3d-photo__link" data-lightbox="galerie" data-caption="Les diplômés devant le podium des autorités académiques">
+                        <img src="../assets/img/visite/grad-podium.jpg" alt="Les diplômés devant le podium des autorités académiques" width="576" height="1024" loading="lazy" decoding="async">
+                        <figcaption><span class="u3d-photo__tag">Cérémonies</span><span class="u3d-photo__cap">Les diplômés devant le podium des autorités académiques</span></figcaption>
+                    </a>
+                </figure>
+                <figure class="u3d-photo" data-cat="vie">
+                    <a href="../assets/img/visite/chapelle-etudiants.jpg" class="u3d-photo__link" data-lightbox="galerie" data-caption="Les nouveaux étudiants réunis à la chapelle">
+                        <img src="../assets/img/visite/chapelle-etudiants.jpg" alt="Les nouveaux étudiants réunis à la chapelle" width="640" height="640" loading="lazy" decoding="async">
+                        <figcaption><span class="u3d-photo__tag">Vie étudiante</span><span class="u3d-photo__cap">Les nouveaux étudiants réunis à la chapelle</span></figcaption>
+                    </a>
+                </figure>
+                <figure class="u3d-photo" data-cat="campus">
+                    <a href="../assets/img/visite/drone-monument.jpg" class="u3d-photo__link" data-lightbox="galerie" data-caption="Le monument au centre de la cour">
+                        <img src="../assets/img/visite/drone-monument.jpg" alt="Le monument au centre de la cour" width="1024" height="576" loading="lazy" decoding="async">
+                        <figcaption><span class="u3d-photo__tag">Campus</span><span class="u3d-photo__cap">Le monument au centre de la cour</span></figcaption>
+                    </a>
+                </figure>
+                <figure class="u3d-photo" data-cat="cours">
+                    <a href="../assets/img/visite/salle-cours.jpg" class="u3d-photo__link" data-lightbox="galerie" data-caption="Une salle de cours équipée d&#x27;un écran interactif">
+                        <img src="../assets/img/visite/salle-cours.jpg" alt="Une salle de cours équipée d&#x27;un écran interactif" width="1024" height="494" loading="lazy" decoding="async">
+                        <figcaption><span class="u3d-photo__tag">Cours</span><span class="u3d-photo__cap">Une salle de cours équipée d&#x27;un écran interactif</span></figcaption>
+                    </a>
+                </figure>
+                <figure class="u3d-photo" data-cat="ceremonies">
+                    <a href="../assets/img/visite/diplome-eco.jpg" class="u3d-photo__link" data-lightbox="galerie" data-caption="Diplômé en économie, toge et étole aux couleurs de la faculté">
+                        <img src="../assets/img/visite/diplome-eco.jpg" alt="Diplômé en économie, toge et étole aux couleurs de la faculté" width="1024" height="494" loading="lazy" decoding="async">
+                        <figcaption><span class="u3d-photo__tag">Cérémonies</span><span class="u3d-photo__cap">Diplômé en économie, toge et étole aux couleurs de la faculté</span></figcaption>
+                    </a>
+                </figure>
+                <figure class="u3d-photo" data-cat="vie">
+                    <a href="../assets/img/visite/auditorium.jpg" class="u3d-photo__link" data-lightbox="galerie" data-caption="Rencontre dans l&#x27;auditorium">
+                        <img src="../assets/img/visite/auditorium.jpg" alt="Rencontre dans l&#x27;auditorium" width="703" height="434" loading="lazy" decoding="async">
+                        <figcaption><span class="u3d-photo__tag">Vie étudiante</span><span class="u3d-photo__cap">Rencontre dans l&#x27;auditorium</span></figcaption>
+                    </a>
+                </figure>
+                <figure class="u3d-photo" data-cat="campus">
+                    <a href="../assets/img/visite/bibliotheque.jpg" class="u3d-photo__link" data-lightbox="galerie" data-caption="La bibliothèque">
+                        <img src="../assets/img/visite/bibliotheque.jpg" alt="La bibliothèque" width="1600" height="1064" loading="lazy" decoding="async">
+                        <figcaption><span class="u3d-photo__tag">Campus</span><span class="u3d-photo__cap">La bibliothèque</span></figcaption>
+                    </a>
+                </figure>
+                <figure class="u3d-photo" data-cat="cours">
+                    <a href="../assets/img/visite/sic-montage.jpg" class="u3d-photo__link" data-lightbox="galerie" data-caption="La régie de montage du studio">
+                        <img src="../assets/img/visite/sic-montage.jpg" alt="La régie de montage du studio" width="1024" height="494" loading="lazy" decoding="async">
+                        <figcaption><span class="u3d-photo__tag">Cours</span><span class="u3d-photo__cap">La régie de montage du studio</span></figcaption>
+                    </a>
+                </figure>
+                <figure class="u3d-photo" data-cat="ceremonies">
+                    <a href="../assets/img/visite/grad-amies.jpg" class="u3d-photo__link" data-lightbox="galerie" data-caption="Des diplômées fêtent la fin de leurs études">
+                        <img src="../assets/img/visite/grad-amies.jpg" alt="Des diplômées fêtent la fin de leurs études" width="576" height="1024" loading="lazy" decoding="async">
+                        <figcaption><span class="u3d-photo__tag">Cérémonies</span><span class="u3d-photo__cap">Des diplômées fêtent la fin de leurs études</span></figcaption>
+                    </a>
+                </figure>
+                <figure class="u3d-photo" data-cat="vie">
+                    <a href="../assets/img/visite/partenariat.jpg" class="u3d-photo__link" data-lightbox="galerie" data-caption="Les autorités de l&#x27;UPL reçoivent une délégation partenaire">
+                        <img src="../assets/img/visite/partenariat.jpg" alt="Les autorités de l&#x27;UPL reçoivent une délégation partenaire" width="640" height="360" loading="lazy" decoding="async">
+                        <figcaption><span class="u3d-photo__tag">Vie étudiante</span><span class="u3d-photo__cap">Les autorités de l&#x27;UPL reçoivent une délégation partenaire</span></figcaption>
+                    </a>
+                </figure>
+                <figure class="u3d-photo" data-cat="campus">
+                    <a href="../assets/img/visite/drone-batiments.jpg" class="u3d-photo__link" data-lightbox="galerie" data-caption="Les bâtiments, vus du ciel">
+                        <img src="../assets/img/visite/drone-batiments.jpg" alt="Les bâtiments, vus du ciel" width="1024" height="576" loading="lazy" decoding="async">
+                        <figcaption><span class="u3d-photo__tag">Campus</span><span class="u3d-photo__cap">Les bâtiments, vus du ciel</span></figcaption>
+                    </a>
+                </figure>
+                <figure class="u3d-photo" data-cat="cours">
+                    <a href="../assets/img/visite/salle-examens.jpg" class="u3d-photo__link" data-lightbox="galerie" data-caption="Une session d&#x27;examens">
+                        <img src="../assets/img/visite/salle-examens.jpg" alt="Une session d&#x27;examens" width="1024" height="682" loading="lazy" decoding="async">
+                        <figcaption><span class="u3d-photo__tag">Cours</span><span class="u3d-photo__cap">Une session d&#x27;examens</span></figcaption>
+                    </a>
+                </figure>
+                <figure class="u3d-photo" data-cat="ceremonies">
+                    <a href="../assets/img/visite/grad-cortege.jpg" class="u3d-photo__link" data-lightbox="galerie" data-caption="Le cortège des diplômés dans la cour">
+                        <img src="../assets/img/visite/grad-cortege.jpg" alt="Le cortège des diplômés dans la cour" width="576" height="1024" loading="lazy" decoding="async">
+                        <figcaption><span class="u3d-photo__tag">Cérémonies</span><span class="u3d-photo__cap">Le cortège des diplômés dans la cour</span></figcaption>
+                    </a>
+                </figure>
+                <figure class="u3d-photo" data-cat="cours">
+                    <a href="../assets/img/visite/biblio-etudiantes.jpg" class="u3d-photo__link" data-lightbox="galerie" data-caption="Étudiantes au travail à la bibliothèque">
+                        <img src="../assets/img/visite/biblio-etudiantes.jpg" alt="Étudiantes au travail à la bibliothèque" width="1024" height="494" loading="lazy" decoding="async">
+                        <figcaption><span class="u3d-photo__tag">Cours</span><span class="u3d-photo__cap">Étudiantes au travail à la bibliothèque</span></figcaption>
+                    </a>
+                </figure>
+                <figure class="u3d-photo" data-cat="ceremonies">
+                    <a href="../assets/img/visite/diplomes-rang.jpg" class="u3d-photo__link" data-lightbox="galerie" data-caption="Les nouveaux diplômés en droit, en rang avec leur diplôme">
+                        <img src="../assets/img/visite/diplomes-rang.jpg" alt="Les nouveaux diplômés en droit, en rang avec leur diplôme" width="1024" height="494" loading="lazy" decoding="async">
+                        <figcaption><span class="u3d-photo__tag">Cérémonies</span><span class="u3d-photo__cap">Les nouveaux diplômés en droit, en rang avec leur diplôme</span></figcaption>
+                    </a>
+                </figure>
+                <figure class="u3d-photo" data-cat="cours">
+                    <a href="../assets/img/visite/atelier-pratique.jpg" class="u3d-photo__link" data-lightbox="galerie" data-caption="Travaux pratiques en atelier">
+                        <img src="../assets/img/visite/atelier-pratique.jpg" alt="Travaux pratiques en atelier" width="640" height="360" loading="lazy" decoding="async">
+                        <figcaption><span class="u3d-photo__tag">Cours</span><span class="u3d-photo__cap">Travaux pratiques en atelier</span></figcaption>
+                    </a>
+                </figure>
+                <figure class="u3d-photo" data-cat="ceremonies">
+                    <a href="../assets/img/visite/grad-fier.jpg" class="u3d-photo__link" data-lightbox="galerie" data-caption="Un diplômé avec la rosette de l&#x27;UPL">
+                        <img src="../assets/img/visite/grad-fier.jpg" alt="Un diplômé avec la rosette de l&#x27;UPL" width="576" height="1024" loading="lazy" decoding="async">
+                        <figcaption><span class="u3d-photo__tag">Cérémonies</span><span class="u3d-photo__cap">Un diplômé avec la rosette de l&#x27;UPL</span></figcaption>
+                    </a>
+                </figure>
+                <figure class="u3d-photo" data-cat="ceremonies">
+                    <a href="../assets/img/visite/drone-tentes.jpg" class="u3d-photo__link" data-lightbox="galerie" data-caption="Jour de cérémonie : les familles réunies sur le campus">
+                        <img src="../assets/img/visite/drone-tentes.jpg" alt="Jour de cérémonie : les familles réunies sur le campus" width="1024" height="576" loading="lazy" decoding="async">
+                        <figcaption><span class="u3d-photo__tag">Cérémonies</span><span class="u3d-photo__cap">Jour de cérémonie : les familles réunies sur le campus</span></figcaption>
+                    </a>
+                </figure>
+            </div>
+            <div class="text-center mt-12">
+                <a href="visite.html" class="u3d-gallery-tour">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>
+                    <span>Visiter l'UPL en 3D</span>
+                </a>
+            </div>
         </div>
     </section>
 
@@ -301,7 +519,7 @@
 
     <script src="../assets/js/main.js?v=2"></script>
     <script src="../assets/js/translations.js"></script>
-    <script type="module" src="../assets/js/upl-3d.js?v=7"></script>
+    <script type="module" src="../assets/js/upl-3d.js?v=10"></script>
 </body>
 
 </html>

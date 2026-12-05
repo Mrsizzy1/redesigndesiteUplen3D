@@ -37,6 +37,8 @@ Les images de la visite (`assets/img/visite/`) sont toutes réelles : les photos
 - **Vraies images de l'UPL dans les bandeaux** : vidéos sans son du campus vu du ciel, du studio de la faculté d'Information et Communication et de la remise des diplômes, dans des cadres inclinés en 3D.
 - **Scène WebGL (Three.js)** : poussière dorée en profondeur et vague de points, qui suivent la souris.
 - **Cartes qui s'inclinent au survol**, apparitions en profondeur au défilement, transition entre les pages.
+- **Galerie de photos réelles** (`pages/galerie.html`) : 32 photos de l'UPL, filtres par thème (campus, cours, cérémonies, vie étudiante), légende au survol, photo en grand avec défilement au clavier ou au doigt.
+- **Interactions sur toutes les pages** : barre de lecture en haut, bouton de retour en haut avec anneau de progression, en-tête qui s'efface quand on descend et revient quand on remonte, curseur doré (« Voir » sur les photos), boutons aimantés avec onde au clic, chiffres clés qui défilent jusqu'à leur valeur, photos des pages qu'on peut agrandir.
 - **Fiches détaillées** pour les projets et les événements (au lieu de liens vides).
 - **Page Événements** : filtres, recherche, événements passés marqués « Terminé ».
 - **Newsletter** : prépare un email d'inscription vers info@upl-univ.ac.

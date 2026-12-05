@@ -691,6 +691,336 @@ function initTourLink() {
     }, { passive: true });
 }
 
+/* =========================================================
+   8. Interactions : barre de lecture, retour en haut, curseur,
+      boutons aimantés, chiffres qui défilent, photos en grand,
+      filtres de la galerie, en-tête qui s'efface
+   ========================================================= */
+const BUTTONS = [
+    '.hero-cta a', '.u3d-tour-cta', '.u3d-gallery-tour', '.btn-upl', '.btn-outline-upl', '.u3d-chip',
+    'main a[class*="rounded-full"]', 'main a[class*="px-6"][class*="py-3"]', 'main a[class*="px-8"]',
+    'main button[class*="px-"]', '#main-nav a[href*="admission"]', '#main-nav a[href*="portail"]',
+    '.newsletter-section button', 'footer a[class*="px-"]',
+].join(',');
+
+/* barre de lecture en haut et bouton de retour, avec un anneau qui se remplit */
+function initScrollUi() {
+    const bar = document.createElement('div');
+    bar.className = 'u3d-progress';
+    bar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(bar);
+    const top = document.createElement('button');
+    top.type = 'button';
+    top.className = 'u3d-top';
+    top.setAttribute('aria-label', 'Revenir en haut de la page');
+    top.innerHTML = `<svg class="u3d-top__ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><circle class="u3d-top__fill" cx="24" cy="24" r="21"/></svg>
+        <svg class="u3d-top__arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>`;
+    top.addEventListener('click', () => scrollTo({ top: 0, behavior: REDUCED ? 'auto' : 'smooth' }));
+    document.body.appendChild(top);
+    const fill = top.querySelector('.u3d-top__fill');
+    const C = 2 * Math.PI * 21;
+    fill.style.strokeDasharray = C;
+
+    const nav = document.getElementById('main-nav');
+    const menu = document.getElementById('mobile-menu');
+    let lastY = scrollY, ticking = false;
+    const update = () => {
+        ticking = false;
+        const y = scrollY;
+        const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+        const p = Math.min(1, Math.max(0, y / max));
+        bar.style.transform = `scaleX(${p})`;
+        fill.style.strokeDashoffset = C * (1 - p);
+        top.classList.toggle('is-shown', y > 600);
+        // l'en-tête s'efface quand on descend, revient dès qu'on remonte
+        if (nav) {
+            const menuOpen = menu && !menu.classList.contains('hidden');
+            // un saut (lien vers une ancre, rechargement) ne cache pas l'en-tête
+            const jump = Math.abs(y - lastY) > 220;
+            const hide = !jump && y > 260 && y > lastY + 4 && !menuOpen && !nav.contains(document.activeElement);
+            if (hide) nav.classList.add('u3d-nav-hide');
+            else if (y < lastY - 4 || y <= 260 || menuOpen) nav.classList.remove('u3d-nav-hide');
+        }
+        lastY = y;
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    if (nav) nav.addEventListener('focusin', () => nav.classList.remove('u3d-nav-hide'));
+    update();
+}
+
+/* curseur doré qui suit la souris, grossit sur les liens et propose « Voir » sur les photos */
+function initCursor() {
+    if (REDUCED || !FINE) return;
+    const dot = document.createElement('div');
+    const ring = document.createElement('div');
+    dot.className = 'u3d-cursor-dot';
+    ring.className = 'u3d-cursor-ring';
+    ring.innerHTML = '<span>Voir</span>';
+    [dot, ring].forEach(el => { el.setAttribute('aria-hidden', 'true'); document.body.appendChild(el); });
+    document.documentElement.classList.add('u3d-has-cursor');
+    let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y, seen = false;
+    addEventListener('pointermove', e => {
+        if (e.pointerType !== 'mouse') return;
+        x = e.clientX; y = e.clientY;
+        if (!seen) { seen = true; rx = x; ry = y; document.documentElement.classList.add('u3d-cursor-on'); }
+        const t = e.target.closest ? e.target : null;
+        const view = t && t.closest('[data-lightbox], .u3d-zoomable');
+        const link = !view && t && t.closest('a, button, [role="button"], summary, label, select, input[type="submit"], .u3d-tilt');
+        const text = !view && !link && t && t.closest('input, textarea, [contenteditable="true"]');
+        ring.classList.toggle('is-view', !!view);
+        ring.classList.toggle('is-link', !!link);
+        ring.classList.toggle('is-text', !!text);
+        dot.classList.toggle('is-text', !!text);
+    }, { passive: true });
+    document.addEventListener('pointerleave', () => document.documentElement.classList.remove('u3d-cursor-on'));
+    document.addEventListener('pointerenter', () => { if (seen) document.documentElement.classList.add('u3d-cursor-on'); });
+    addEventListener('pointerdown', () => ring.classList.add('is-down'));
+    addEventListener('pointerup', () => ring.classList.remove('is-down'));
+    (function tick() {
+        rx += (x - rx) * .18;
+        ry += (y - ry) * .18;
+        dot.style.transform = `translate(${x}px, ${y}px)`;
+        ring.style.transform = `translate(${rx.toFixed(1)}px, ${ry.toFixed(1)}px)`;
+        requestAnimationFrame(tick);
+    })();
+}
+
+/* boutons aimantés (souris) et onde au clic (partout) */
+function initButtons() {
+    const list = [...document.querySelectorAll(BUTTONS)].filter(el => !el.closest('#mobile-menu'));
+    list.forEach(el => {
+        el.classList.add('u3d-btn');
+        if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+        el.addEventListener('pointerdown', e => {
+            if (REDUCED) return;
+            const r = el.getBoundingClientRect();
+            const s = Math.max(r.width, r.height) * 2.2;
+            const w = document.createElement('span');
+            w.className = 'u3d-ripple';
+            w.setAttribute('aria-hidden', 'true');
+            w.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX - r.left - s / 2}px;top:${e.clientY - r.top - s / 2}px`;
+            el.appendChild(w);
+            setTimeout(() => w.remove(), 650);
+        });
+        if (REDUCED || !FINE) return;
+        let r = null;
+        el.addEventListener('pointerenter', () => { r = el.getBoundingClientRect(); });
+        el.addEventListener('pointermove', e => {
+            if (!r) r = el.getBoundingClientRect();
+            const dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
+            const dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+            el.style.translate = `${(dx * 6).toFixed(1)}px ${(dy * 5).toFixed(1)}px`;
+        });
+        el.addEventListener('pointerleave', () => { r = null; el.style.translate = ''; });
+    });
+}
+
+/* les chiffres clés défilent jusqu'à leur valeur quand ils apparaissent */
+function initCounters() {
+    if (!('IntersectionObserver' in window)) return;
+    const RE = /^(\d{1,6})\s?([+%])$/;
+    const found = [];
+    document.querySelectorAll('main *, .stats *').forEach(el => {
+        if (el.children.length || el.closest('#hero, nav, form, time, .u3d-modal, script, style')) return;
+        const m = el.textContent.trim().match(RE);
+        if (m) found.push({ el, n: parseInt(m[1], 10), suf: m[2] });
+    });
+    if (!found.length) return;
+    const run = c => {
+        if (c.started) return;
+        c.started = true;
+        io.unobserve(c.el);
+        if (REDUCED) { c.el.textContent = `${c.n}${c.suf}`; return; }
+        const t0 = performance.now(), dur = 1600;
+        const step = now => {
+            const p = Math.min(1, (now - t0) / dur);
+            c.el.textContent = `${Math.round(c.n * (1 - Math.pow(1 - p, 3)))}${c.suf}`;
+            if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+    };
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+        if (e.isIntersecting) run(found.find(f => f.el === e.target));
+    }), { threshold: .3 });
+    found.forEach(c => {
+        // largeur réservée : le texte ne bouge pas pendant que le chiffre défile
+        c.el.style.fontVariantNumeric = 'tabular-nums';
+        if (!REDUCED) c.el.textContent = `0${c.suf}`;
+        io.observe(c.el);
+    });
+    // filet de sécurité : tout chiffre visible à l'écran finit par afficher sa vraie valeur
+    let wait = false;
+    const sweep = () => {
+        wait = false;
+        found.forEach(c => {
+            if (c.started) return;
+            const r = c.el.getBoundingClientRect();
+            if (r.bottom > 0 && r.top < innerHeight) run(c);
+        });
+    };
+    addEventListener('scroll', () => { if (!wait) { wait = true; setTimeout(sweep, 350); } }, { passive: true });
+    setTimeout(sweep, 2500);
+}
+
+/* photos en grand : la galerie, et les photos des pages (hors liens) */
+function initLightbox() {
+    const auto = [...document.querySelectorAll('main img')].filter(img => {
+        if (img.closest('a, button, #hero, .u3d-hero, .u3d-photo, .u3d-modal, nav, footer, [data-no-zoom]')) return false;
+        const src = img.currentSrc || img.src || '';
+        if (/logo|icon|\.svg/i.test(src)) return false;
+        const w = img.getAttribute('width') || img.naturalWidth || img.clientWidth;
+        return img.clientWidth >= 220 || +w >= 400;
+    });
+    auto.forEach(img => {
+        img.classList.add('u3d-zoomable');
+        img.tabIndex = 0;
+        img.setAttribute('role', 'button');
+        img.setAttribute('aria-label', `Agrandir la photo${img.alt ? ` : ${img.alt}` : ''}`);
+    });
+    if (!auto.length && !document.querySelector('[data-lightbox]')) return;
+
+    const el = document.createElement('div');
+    el.className = 'u3d-lb';
+    el.hidden = true;
+    el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-modal', 'true');
+    el.setAttribute('aria-label', 'Photo en grand');
+    const svg = d => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+    el.innerHTML = `<div class="u3d-lb__stage"><figure class="u3d-lb__fig"><div class="u3d-lb__media"></div><figcaption></figcaption></figure></div>
+        <p class="u3d-lb__count"></p>
+        <button type="button" class="u3d-lb__btn u3d-lb__close" aria-label="Fermer">${svg('M6 6l12 12M18 6L6 18')}</button>
+        <button type="button" class="u3d-lb__btn u3d-lb__prev" aria-label="Photo précédente">${svg('M15 5l-7 7 7 7')}</button>
+        <button type="button" class="u3d-lb__btn u3d-lb__next" aria-label="Photo suivante">${svg('M9 5l7 7-7 7')}</button>`;
+    document.body.appendChild(el);
+    const q = s => el.querySelector(s);
+    const media = q('.u3d-lb__media'), cap = q('figcaption'), count = q('.u3d-lb__count');
+    const close = q('.u3d-lb__close'), prev = q('.u3d-lb__prev'), next = q('.u3d-lb__next');
+    let list = [], i = 0, opener = null, startX = null, swiped = false;
+
+    const itemsFor = trigger => {
+        const g = trigger.dataset.lightbox;
+        const nodes = g
+            ? [...document.querySelectorAll(`[data-lightbox="${g}"]`)].filter(a => a.offsetParent !== null)
+            : auto.filter(img => img.offsetParent !== null);
+        return nodes.map(n => n.tagName === 'A'
+            ? { src: n.getAttribute('href'), caption: n.dataset.caption || (n.querySelector('img') || {}).alt || '', node: n }
+            : { src: n.currentSrc || n.src, caption: n.alt || '', node: n });
+    };
+    const show = k => {
+        i = (k + list.length) % list.length;
+        const it = list[i];
+        const img = new Image();
+        img.src = it.src;
+        img.alt = it.caption;
+        media.replaceChildren(img);
+        media.classList.remove('is-in');
+        void media.offsetWidth;
+        media.classList.add('is-in');
+        cap.textContent = it.caption;
+        count.textContent = `${i + 1} / ${list.length}`;
+        prev.hidden = next.hidden = list.length < 2;
+        // la photo suivante se charge à l'avance
+        if (list.length > 1) new Image().src = list[(i + 1) % list.length].src;
+    };
+    const open = trigger => {
+        list = itemsFor(trigger);
+        const k = list.findIndex(it => it.node === trigger);
+        opener = trigger;
+        show(Math.max(0, k));
+        el.hidden = false;
+        document.documentElement.classList.add('u3d-lb-open');
+        requestAnimationFrame(() => el.classList.add('is-open'));
+        close.focus({ preventScroll: true });
+    };
+    const shut = () => {
+        if (el.hidden) return;
+        el.classList.remove('is-open');
+        document.documentElement.classList.remove('u3d-lb-open');
+        setTimeout(() => { el.hidden = true; media.replaceChildren(); }, 260);
+        if (opener) opener.focus({ preventScroll: true });
+    };
+    document.addEventListener('click', e => {
+        const t = e.target.closest && e.target.closest('[data-lightbox], .u3d-zoomable');
+        if (!t || e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0) return;
+        e.preventDefault();
+        open(t);
+    });
+    document.addEventListener('keydown', e => {
+        if (!el.hidden) {
+            if (e.key === 'Escape') shut();
+            else if (e.key === 'ArrowRight') show(i + 1);
+            else if (e.key === 'ArrowLeft') show(i - 1);
+            else if (e.key === 'Tab') {
+                const f = [close, prev, next].filter(b => !b.hidden);
+                const k = f.indexOf(document.activeElement);
+                f[(k + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+            } else return;
+            e.preventDefault();
+            return;
+        }
+        const t = document.activeElement;
+        if ((e.key === 'Enter' || e.key === ' ') && t && t.classList && t.classList.contains('u3d-zoomable')) { e.preventDefault(); open(t); }
+    });
+    close.addEventListener('click', shut);
+    prev.addEventListener('click', () => show(i - 1));
+    next.addEventListener('click', () => show(i + 1));
+    el.addEventListener('click', e => {
+        if (swiped) { swiped = false; return; }
+        if (e.target === el || e.target.classList.contains('u3d-lb__stage')) shut();
+    });
+    el.addEventListener('pointerdown', e => { startX = e.clientX; });
+    el.addEventListener('pointerup', e => {
+        if (startX !== null && Math.abs(e.clientX - startX) > 60 && !e.target.closest('button')) {
+            swiped = true;
+            show(i + (e.clientX < startX ? 1 : -1));
+        }
+        startX = null;
+    });
+}
+
+/* filtres de la galerie : les photos s'effacent et reviennent en douceur */
+function initFilters() {
+    document.querySelectorAll('[data-filter-for]').forEach(group => {
+        const grid = document.getElementById(group.dataset.filterFor);
+        if (!grid) return;
+        const chips = [...group.querySelectorAll('[data-filter]')];
+        const items = [...grid.children];
+        const status = group.parentElement.querySelector('[data-filter-status]');
+        chips.forEach(chip => chip.addEventListener('click', () => {
+            const f = chip.dataset.filter;
+            chips.forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
+            let shown = 0;
+            items.forEach(it => {
+                const on = f === '*' || it.dataset.cat === f;
+                if (on) shown++;
+                if (REDUCED) { it.hidden = !on; return; }
+                if (on && it.hidden) {
+                    it.hidden = false;
+                    it.classList.add('is-out');
+                    requestAnimationFrame(() => requestAnimationFrame(() => it.classList.remove('is-out')));
+                } else if (!on && !it.hidden) {
+                    it.classList.add('is-out');
+                    setTimeout(() => { if (it.classList.contains('is-out')) it.hidden = true; }, 260);
+                }
+            });
+            if (status) status.textContent = `${shown} photo${shown > 1 ? 's' : ''} : ${chip.firstChild.textContent.trim()}`;
+        }));
+    });
+}
+
+/* photos de la galerie : légère inclinaison vers la souris */
+function initPhotoHover() {
+    if (REDUCED || !FINE) return;
+    document.querySelectorAll('.u3d-photo__link').forEach(a => {
+        a.addEventListener('pointermove', e => {
+            const r = a.getBoundingClientRect();
+            a.style.setProperty('--rx', `${((e.clientY - r.top) / r.height - .5) * -6}deg`);
+            a.style.setProperty('--ry', `${((e.clientX - r.left) / r.width - .5) * 6}deg`);
+        });
+        a.addEventListener('pointerleave', () => { a.style.removeProperty('--rx'); a.style.removeProperty('--ry'); });
+    });
+}
+
 /* ---------- démarrage ---------- */
 function start() {
     initTourLink();
@@ -705,6 +1035,13 @@ function start() {
     initDetails();
     initHeroMedia();
     initScenes();
+    initScrollUi();
+    initButtons();
+    initCounters();
+    initFilters();
+    initPhotoHover();
+    initLightbox();
+    initCursor();
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
 else start();
