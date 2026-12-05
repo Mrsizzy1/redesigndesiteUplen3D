@@ -2,8 +2,10 @@
    UPL — visite virtuelle
    On se tient au centre de chaque lieu : l'image réelle nous
    entoure sur un grand écran courbe. On regarde autour en
-   glissant (souris, doigt ou flèches), on avance d'un lieu à
-   l'autre, et des points d'information expliquent ce qu'on voit.
+   glissant (souris, doigt, flèches ou gyroscope du téléphone),
+   on zoome (molette, pincement), on ouvre les photos en grand,
+   on avance d'un lieu à l'autre avec la flèche au sol, et des
+   points d'information expliquent ce qu'on voit.
    Images : site officiel upl-univ.ac et vidéos de l'UPL (sans son).
    ========================================================= */
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
@@ -259,10 +261,14 @@ const screenFragment = `
     uniform float opacity;
     uniform float dim;
     uniform float ready;
+    uniform float time;
     varying vec2 vUv;
     void main() {
         vec2 uv = vec2(1.0 - vUv.x, vUv.y);
-        vec4 c = texture2D(map, uv);
+        // l'image respire : zoom et glissement très lents, comme une caméra tenue à la main
+        float z = 1.0 + 0.04 * (0.5 + 0.5 * sin(time * 0.09));
+        vec2 tuv = (uv - 0.5) / z + 0.5 + vec2(sin(time * 0.05), cos(time * 0.04)) * 0.007;
+        vec4 c = texture2D(map, tuv);
         float edge = smoothstep(0.0, 0.07, uv.x) * smoothstep(1.0, 0.93, uv.x)
                    * smoothstep(0.0, 0.08, uv.y) * smoothstep(1.0, 0.94, uv.y);
         vec3 col = mix(vec3(0.03, 0.05, 0.14), c.rgb * dim, ready);
@@ -275,7 +281,7 @@ function curvedScreen(texture, aspect, arcDeg, dim = 1) {
     const geo = new THREE.CylinderGeometry(R, R, height, 128, 1, true, Math.PI - arc / 2, arc);
     const mat = new THREE.ShaderMaterial({
         uniforms: {
-            map: { value: texture }, opacity: { value: 1 }, dim: { value: dim }, ready: { value: texture ? 1 : 0 },
+            map: { value: texture }, opacity: { value: 1 }, dim: { value: dim }, ready: { value: texture ? 1 : 0 }, time: { value: 0 },
         },
         vertexShader: screenVertex, fragmentShader: screenFragment,
         side: THREE.BackSide, transparent: true, depthWrite: false,
@@ -321,6 +327,7 @@ function framedPanel(texture, w, h) {
     const pic = new THREE.Mesh(new THREE.PlaneGeometry(w, h),
         new THREE.MeshBasicMaterial({ map: texture, transparent: true, toneMapped: false }));
     g.add(frame, pic);
+    g.userData.frame = frame;
     return g;
 }
 
@@ -356,7 +363,7 @@ const rooms = new Map();
 async function buildRoom(i) {
     if (rooms.has(i)) return rooms.get(i);
     const s = STATIONS[i];
-    const room = { group: new THREE.Group(), mats: [], videos: [], pins: [], clickables: [], yawLimit: Infinity, pitchLimit: .35 };
+    const room = { group: new THREE.Group(), mats: [], videos: [], pins: [], clickables: [], media: [], screen: null, yawLimit: Infinity, pitchLimit: .35 };
     const track = m => { room.mats.push(m); return m; };
     let bottom = EYE - 3;
 
@@ -366,6 +373,7 @@ async function buildRoom(i) {
         else tex = await loadTexture(s.media.image);
         const screen = curvedScreen(tex, s.media.aspect, s.media.arc, s.media.dim || 1);
         track(screen.material);
+        room.screen = screen;
         room.group.add(screen);
         const { arc, height } = screen.userData;
         bottom = EYE - height / 2;
@@ -396,7 +404,8 @@ async function buildRoom(i) {
             panel.position.set(Math.sin(a) * -5.2, EYE - .1, -Math.cos(a) * 5.2);
             panel.lookAt(0, EYE, 0);
             panel.userData.float = p.side;
-            panel.children.forEach(c => track(c.material));
+            const mi = room.media.push({ src: p.video ? `${VID}${p.video}.mp4` : `${IMG}${p.image}.jpg`, video: !!p.video, label: s.title, text: s.kicker }) - 1;
+            panel.children.forEach(c => { track(c.material); c.userData.media = mi; room.clickables.push(c); });
             room.group.add(panel);
         }
     }
@@ -416,9 +425,9 @@ async function buildRoom(i) {
             const lift = mixed ? 0 : (k % 2 ? .35 : -.35);
             panel.position.set(Math.sin(a) * -radius, EYE + lift, -Math.cos(a) * radius);
             panel.lookAt(0, panel.position.y, 0);
-            panel.userData = { href: f.href, float: k % 2 ? 1 : -1 };
-            const info = { label: f.name, text: f.sub };
-            panel.children.forEach(c => { track(c.material); c.userData.href = f.href; c.userData.info = info; room.clickables.push(c); });
+            Object.assign(panel.userData, { href: f.href, float: k % 2 ? 1 : -1 });
+            const mi = room.media.push({ src: `${IMG}${f.image}.jpg`, label: f.name, text: f.sub }) - 1;
+            panel.children.forEach(c => { track(c.material); c.userData.href = f.href; c.userData.media = mi; room.clickables.push(c); });
             room.group.add(panel);
             room.pins.push({ label: f.name, text: f.sub, href: f.href, pos: panel.position.clone().setY(panel.position.y - h / 2 - .3) });
         });
@@ -443,8 +452,12 @@ function setRoomOpacity(room, o) {
 }
 
 /* ---------- regard : glisser, flèches, inertie ---------- */
-const look = { yaw: 0, pitch: 0, tYaw: 0, tPitch: 0, dragging: false, moved: 0, lastX: 0, lastY: 0, idle: 0 };
+const look = {
+    yaw: 0, pitch: 0, tYaw: 0, tPitch: 0, vYaw: 0, vPitch: 0, zoom: 1,
+    mx: 0, my: 0, tmx: 0, tmy: 0, dragging: false, moved: 0, lastX: 0, lastY: 0, lastT: 0, idle: 0,
+};
 let current = -1, active = null, transition = null;
+const baseFov = () => (innerWidth / innerHeight < .8 ? 78 : 60);
 
 function clampLook() {
     const lim = active ? active.yawLimit : Infinity;
@@ -456,47 +469,87 @@ function clampLook() {
     const p = active ? active.pitchLimit : .35;
     look.tPitch = THREE.MathUtils.clamp(look.tPitch, -p, p);
 }
+const pointers = new Map();
+let pinch = null;
+const mouse = new THREE.Vector2();
+const hover = { over: false, obj: null };
+const pinchDist = () => { const [a, b] = [...pointers.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
+function setZoom(z) { look.zoom = THREE.MathUtils.clamp(z, .45, 1.12); look.idle = 0; }
+
 ui.canvas.addEventListener('pointerdown', e => {
-    look.dragging = true; look.moved = 0; look.lastX = e.clientX; look.lastY = e.clientY;
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     ui.canvas.setPointerCapture(e.pointerId);
+    if (pointers.size === 2) { pinch = { d: pinchDist(), z: look.zoom }; look.dragging = false; ui.canvas.classList.remove('is-grabbing'); return; }
+    look.dragging = true; look.moved = 0; look.lastX = e.clientX; look.lastY = e.clientY; look.lastT = performance.now();
+    look.vYaw = look.vPitch = 0;
+    ui.canvas.classList.add('is-grabbing');
 });
 ui.canvas.addEventListener('pointermove', e => {
+    if (e.pointerType === 'mouse') {
+        const r = ui.canvas.getBoundingClientRect();
+        mouse.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+        look.tmx = mouse.x; look.tmy = -mouse.y;
+        hover.over = true;
+    }
+    if (pointers.has(e.pointerId)) pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch && pointers.size === 2) { setZoom(pinch.z * pinch.d / Math.max(20, pinchDist())); hideHint(); return; }
     if (!look.dragging) return;
     const dx = e.clientX - look.lastX, dy = e.clientY - look.lastY;
-    look.lastX = e.clientX; look.lastY = e.clientY;
+    look.lastX = e.clientX; look.lastY = e.clientY; look.lastT = performance.now();
     look.moved += Math.abs(dx) + Math.abs(dy);
     const k = (camera.fov / 60) * .0042;
     look.tYaw += dx * k;
     look.tPitch += dy * k;
+    // vitesse gardée pour l'élan quand on lâche
+    look.vYaw = look.vYaw * .6 + dx * k * .4;
+    look.vPitch = look.vPitch * .6 + dy * k * .4;
     clampLook();
     look.idle = 0;
     if (look.moved > 30) hideHint();
 });
-ui.canvas.addEventListener('pointerup', e => {
+function endPointer(e, cancel) {
+    pointers.delete(e.pointerId);
+    if (pointers.size < 2) pinch = null;
+    if (!look.dragging) return;
     look.dragging = false;
-    if (look.moved < 6) pick(e);
+    ui.canvas.classList.remove('is-grabbing');
+    if (performance.now() - look.lastT > 90) look.vYaw = look.vPitch = 0;
+    if (!cancel && look.moved < 6) { look.vYaw = look.vPitch = 0; pick(e); }
+}
+ui.canvas.addEventListener('pointerup', e => endPointer(e, false));
+ui.canvas.addEventListener('pointercancel', e => endPointer(e, true));
+ui.canvas.addEventListener('pointerleave', e => {
+    if (e.pointerType !== 'mouse') return;
+    hover.over = false; look.tmx = look.tmy = 0;
 });
-ui.canvas.addEventListener('pointercancel', () => { look.dragging = false; });
+ui.canvas.addEventListener('wheel', e => {
+    e.preventDefault();
+    setZoom(look.zoom * Math.exp(e.deltaY * .0011));
+    hideHint();
+}, { passive: false });
 addEventListener('keydown', e => {
     if (e.target.closest && e.target.closest('input, textarea')) return;
+    if (!lb.el.hidden) { lbKey(e); return; }
     if (e.key === 'ArrowLeft' && e.shiftKey) { look.tYaw += .25; clampLook(); }
     else if (e.key === 'ArrowRight' && e.shiftKey) { look.tYaw -= .25; clampLook(); }
     else if (e.key === 'ArrowRight' || e.key === 'PageDown') go(current + 1, true);
     else if (e.key === 'ArrowLeft' || e.key === 'PageUp') go(current - 1, true);
+    else if (e.key === '+' || e.key === '=') setZoom(look.zoom * .82);
+    else if (e.key === '-' || e.key === '_') setZoom(look.zoom / .82);
     else if (e.key === 'Escape') closeTip();
 });
 
 /* clic sur une affiche de faculté */
 const raycaster = new THREE.Raycaster();
 function pick(e) {
-    if (!active || !active.clickables.length) return;
+    if (!active || !active.clickables.length || transition) return;
     const r = ui.canvas.getBoundingClientRect();
     const p = new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     raycaster.setFromCamera(p, camera);
     const hit = raycaster.intersectObjects(active.clickables, false)[0];
     if (!hit) return;
     if (hit.object.userData.href) location.href = hit.object.userData.href;
-    else if (hit.object.userData.info) openTip(hit.object.userData.info, ui.canvas);
+    else if (hit.object.userData.media !== undefined) openLightbox(hit.object.userData.media);
 }
 
 /* ---------- points d'information (boutons qui suivent la scène) ---------- */
@@ -513,17 +566,36 @@ function renderPins(room) {
         ui.pins.appendChild(el);
         return { el, pos: p.pos };
     });
+    const next = STATIONS[current + 1];
+    if (next) {
+        const el = document.createElement('button');
+        el.type = 'button';
+        el.className = 'tour-walk';
+        el.setAttribute('aria-label', `Avancer vers : ${next.title}`);
+        el.innerHTML = '<span class="tour-walk__arrows" aria-hidden="true"><i></i><i></i><i></i></span><span class="tour-walk__label"><small>Avancer vers</small><b></b></span>';
+        el.querySelector('b').textContent = next.title;
+        el.addEventListener('click', () => go(current + 1, true));
+        ui.pins.appendChild(el);
+        pinEls.push({ el, pos: new THREE.Vector3(0, EYE - (STATIONS[current].ring ? 2.3 : 1.5), -4.6), walk: true });
+    }
 }
 const projected = new THREE.Vector3();
 function placePins() {
     const w = ui.canvas.clientWidth, h = ui.canvas.clientHeight;
-    pinEls.forEach(({ el, pos }) => {
+    // quand le panneau est en bas de l'écran (tablette, téléphone), la flèche reste au-dessus
+    const pr = ui.panel.getBoundingClientRect();
+    const floorMax = pr.left < w * .3 && pr.top > h * .25 ? pr.top - 62 : h - 150;
+    pinEls.forEach(({ el, pos, walk }) => {
         projected.copy(pos);
         if (active) projected.applyMatrix4(active.group.matrixWorld);
         projected.project(camera);
         const on = projected.z < 1 && Math.abs(projected.x) < 1.05 && Math.abs(projected.y) < 1.05;
         el.classList.toggle('is-off', !on || !!transition);
-        if (on) el.style.transform = `translate(${((projected.x + 1) / 2 * w).toFixed(1)}px, ${((1 - projected.y) / 2 * h).toFixed(1)}px)`;
+        if (on) {
+            let y = (1 - projected.y) / 2 * h;
+            if (walk) y = Math.min(y, floorMax);
+            el.style.transform = `translate(${((projected.x + 1) / 2 * w).toFixed(1)}px, ${y.toFixed(1)}px)`;
+        }
     });
 }
 function openTip(p, el) {
@@ -542,6 +614,170 @@ function closeTip() {
     if (ui.tip._opener) ui.tip._opener.focus();
 }
 ui.tip.querySelector('.tour-tip__close').addEventListener('click', closeTip);
+
+/* ---------- photo en grand ---------- */
+const ICON = {
+    close: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    prev: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+    next: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
+    plus: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+    minus: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/></svg>',
+    reset: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M3 9V4h5M21 9V4h-5M3 15v5h5M21 15v5h-5"/></svg>',
+    phone: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2M2.5 9a6 6 0 012-4M21.5 9a6 6 0 00-2-4"/></svg>',
+    full: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
+};
+const lb = (() => {
+    const el = document.createElement('div');
+    el.className = 'tour-lb';
+    el.hidden = true;
+    el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-modal', 'true');
+    el.setAttribute('aria-label', 'Photo en grand');
+    el.innerHTML = `<div class="tour-lb__stage"><figure class="tour-lb__fig"><div class="tour-lb__media"></div><figcaption><strong></strong><span></span></figcaption></figure></div>
+        <p class="tour-lb__count"></p>
+        <button type="button" class="tour-lb__btn tour-lb__close" aria-label="Fermer">${ICON.close}</button>
+        <button type="button" class="tour-lb__btn tour-lb__prev" aria-label="Photo précédente">${ICON.prev}</button>
+        <button type="button" class="tour-lb__btn tour-lb__next" aria-label="Photo suivante">${ICON.next}</button>`;
+    document.body.appendChild(el);
+    const q = c => el.querySelector(c);
+    return {
+        el, media: q('.tour-lb__media'), title: q('figcaption strong'), text: q('figcaption span'), count: q('.tour-lb__count'),
+        close: q('.tour-lb__close'), prev: q('.tour-lb__prev'), next: q('.tour-lb__next'), i: 0, opener: null, x: null, swiped: false,
+    };
+})();
+function showLb(i) {
+    const list = active.media, n = list.length;
+    lb.i = (i + n) % n;
+    const m = list[lb.i];
+    let node;
+    if (m.video) {
+        node = document.createElement('video');
+        node.muted = true; node.defaultMuted = true; node.loop = true; node.playsInline = true; node.autoplay = true;
+        node.setAttribute('muted', ''); node.setAttribute('playsinline', '');
+        node.src = m.src;
+    } else {
+        node = new Image();
+        node.alt = m.label;
+        node.src = m.src;
+    }
+    lb.media.replaceChildren(node);
+    lb.media.classList.remove('is-in');
+    void lb.media.offsetWidth;
+    lb.media.classList.add('is-in');
+    lb.title.textContent = m.label;
+    lb.text.textContent = m.text || '';
+    lb.count.textContent = `${lb.i + 1} / ${n}`;
+    lb.prev.hidden = lb.next.hidden = n < 2;
+}
+function openLightbox(i) {
+    if (!active || !active.media.length) return;
+    stopGuide();
+    lb.opener = document.activeElement;
+    showLb(i);
+    lb.el.hidden = false;
+    requestAnimationFrame(() => lb.el.classList.add('is-open'));
+    lb.close.focus({ preventScroll: true });
+}
+function closeLightbox() {
+    if (lb.el.hidden) return;
+    lb.el.classList.remove('is-open');
+    const v = lb.media.querySelector('video');
+    if (v) v.pause();
+    setTimeout(() => { lb.el.hidden = true; lb.media.replaceChildren(); }, 260);
+    if (lb.opener && lb.opener.focus) lb.opener.focus({ preventScroll: true });
+}
+function lbKey(e) {
+    if (e.key === 'Escape') closeLightbox();
+    else if (e.key === 'ArrowRight') showLb(lb.i + 1);
+    else if (e.key === 'ArrowLeft') showLb(lb.i - 1);
+    else if (e.key === 'Tab') {
+        // le focus reste dans la photo en grand
+        const f = [lb.close, lb.prev, lb.next].filter(b => !b.hidden);
+        const k = f.indexOf(document.activeElement);
+        (f[(k + (e.shiftKey ? -1 : 1) + f.length) % f.length]).focus();
+    } else return;
+    e.preventDefault();
+}
+lb.close.addEventListener('click', closeLightbox);
+lb.prev.addEventListener('click', () => showLb(lb.i - 1));
+lb.next.addEventListener('click', () => showLb(lb.i + 1));
+lb.el.addEventListener('click', e => {
+    if (lb.swiped) { lb.swiped = false; return; }
+    if (e.target === lb.el || e.target.classList.contains('tour-lb__stage')) closeLightbox();
+});
+// glisser sur la photo pour passer à la suivante
+lb.el.addEventListener('pointerdown', e => { lb.x = e.clientX; });
+lb.el.addEventListener('pointerup', e => {
+    if (lb.x !== null && Math.abs(e.clientX - lb.x) > 60 && !e.target.closest('button')) {
+        lb.swiped = true;
+        showLb(lb.i + (e.clientX < lb.x ? 1 : -1));
+    }
+    lb.x = null;
+});
+
+/* ---------- outils : zoom, vue d'ensemble, gyroscope, plein écran ---------- */
+const tools = document.createElement('div');
+tools.className = 'tour-tools';
+tools.setAttribute('role', 'toolbar');
+tools.setAttribute('aria-label', 'Commandes de la vue');
+tools.setAttribute('aria-orientation', 'vertical');
+function tool(label, icon, fn) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tour-tool';
+    b.setAttribute('aria-label', label);
+    b.title = label;
+    b.innerHTML = icon;
+    b.addEventListener('click', fn);
+    tools.appendChild(b);
+    return b;
+}
+tool('Zoomer', ICON.plus, () => setZoom(look.zoom * .78));
+tool('Dézoomer', ICON.minus, () => setZoom(look.zoom / .78));
+tool('Vue d\'ensemble', ICON.reset, () => { setZoom(1); look.tYaw = 0; look.tPitch = 0; look.vYaw = look.vPitch = 0; });
+let gyro = null, gyroBtn = null;
+function onOrient(e) {
+    if (!gyro || e.alpha === null) return;
+    const portrait = innerHeight >= innerWidth;
+    const tilt = portrait ? e.beta : (e.gamma || 0) * ((screen.orientation && screen.orientation.angle === 90) ? -1 : 1);
+    if (gyro.a0 === null) Object.assign(gyro, { a0: e.alpha, t0: tilt, y0: look.tYaw, p0: look.tPitch });
+    let da = e.alpha - gyro.a0;
+    if (da > 180) da -= 360;
+    if (da < -180) da += 360;
+    look.tYaw = gyro.y0 - THREE.MathUtils.degToRad(da);
+    look.tPitch = gyro.p0 - THREE.MathUtils.degToRad(tilt - gyro.t0);
+    look.idle = 0;
+    clampLook();
+}
+async function toggleGyro() {
+    if (gyro) {
+        removeEventListener('deviceorientation', onOrient);
+        gyro = null;
+        gyroBtn.setAttribute('aria-pressed', 'false');
+        return;
+    }
+    const D = window.DeviceOrientationEvent;
+    if (D && typeof D.requestPermission === 'function') {
+        try { if (await D.requestPermission() !== 'granted') return; } catch (err) { return; }
+    }
+    gyro = { a0: null };
+    addEventListener('deviceorientation', onOrient);
+    gyroBtn.setAttribute('aria-pressed', 'true');
+    hideHint();
+}
+if ('DeviceOrientationEvent' in window && matchMedia('(pointer: coarse)').matches) {
+    gyroBtn = tool('Regarder en bougeant le téléphone', ICON.phone, toggleGyro);
+    gyroBtn.setAttribute('aria-pressed', 'false');
+}
+if (document.documentElement.requestFullscreen) {
+    const fs = tool('Plein écran', ICON.full, () => {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else document.documentElement.requestFullscreen().catch(() => {});
+    });
+    fs.setAttribute('aria-pressed', 'false');
+    addEventListener('fullscreenchange', () => fs.setAttribute('aria-pressed', String(!!document.fullscreenElement)));
+}
+document.body.appendChild(tools);
 
 /* ---------- panneau d'informations ---------- */
 function fillPanel(s) {
@@ -594,6 +830,7 @@ async function go(i, byUser) {
     if (i < 0 || i >= STATIONS.length || i === current) return;
     if (byUser) stopGuide();
     closeTip();
+    closeLightbox();
     const from = active, dir = i > current ? 1 : -1;
     current = i;
     fillPanel(STATIONS[i]);
@@ -605,7 +842,9 @@ async function go(i, byUser) {
     to.group.visible = true;
     to.videos.forEach(v => { const p = v.play(); if (p) p.catch(() => {}); });
     active = to;
-    look.tYaw = 0; look.tPitch = 0;
+    look.tYaw = 0; look.tPitch = 0; look.vYaw = look.vPitch = 0;
+    look.zoom = 1;
+    if (gyro) gyro.a0 = null;
     renderPins(to);
     transition = { from, to, dir, start: performance.now() };
     // les vidéos des lieux qu'on quitte se mettent en pause
@@ -653,7 +892,7 @@ function hideHint() { ui.hint.classList.add('is-hidden'); }
 function resize() {
     const w = innerWidth, h = innerHeight;
     camera.aspect = w / h;
-    camera.fov = w / h < .8 ? 78 : 60;
+    camera.fov = baseFov() * look.zoom;
     camera.updateProjectionMatrix();
     if (renderer) renderer.setSize(w, h, false);
     clampLook();
@@ -662,21 +901,41 @@ addEventListener('resize', resize);
 resize();
 
 const clock = new THREE.Clock();
+const FRAME = new THREE.Color(0xd9a21b), FRAME_HOT = new THREE.Color(0xfff0b0);
 const euler = new THREE.Euler(0, 0, 0, 'YXZ');
 function frame() {
     const dt = Math.min(.05, clock.getDelta());
     const t = clock.elapsedTime;
     look.idle += dt;
     // au repos, le regard balaie doucement le lieu
-    if (!look.dragging && !REDUCED && look.idle > 2.5 && active && !transition) {
+    if (!look.dragging && !REDUCED && look.idle > 2.5 && active && !transition && !gyro && look.zoom > .95 && lb.el.hidden) {
         const lim = active.yawLimit === Infinity ? .9 : Math.max(0, active.yawLimit - .9);
         look.tYaw += (Math.sin(t * .12) * lim - look.tYaw) * .004;
         if (active.yawLimit === Infinity) look.tYaw += dt * .05;
     }
+    // élan : après un glissé, le regard continue un peu puis ralentit
+    if (!look.dragging && (Math.abs(look.vYaw) > 1e-5 || Math.abs(look.vPitch) > 1e-5)) {
+        look.tYaw += look.vYaw; look.tPitch += look.vPitch;
+        look.vYaw *= .92; look.vPitch *= .92;
+        look.idle = 0;
+        clampLook();
+    }
     const k = REDUCED ? 1 : .08;
     look.yaw += (look.tYaw - look.yaw) * k;
     look.pitch += (look.tPitch - look.pitch) * k;
-    euler.set(-look.pitch, -look.yaw, 0);
+    // la souris fait légèrement pencher le regard : la scène vit sous le curseur
+    const par = REDUCED || look.dragging ? 0 : 1;
+    look.mx += (look.tmx * par - look.mx) * .05;
+    look.my += (look.tmy * par - look.my) * .05;
+    euler.set(-(look.pitch + look.my * .035), -(look.yaw + look.mx * .05), 0);
+    if (!transition) {
+        const f = baseFov() * look.zoom;
+        if (Math.abs(camera.fov - f) > .01) {
+            camera.fov += (f - camera.fov) * (REDUCED ? 1 : .12);
+            camera.updateProjectionMatrix();
+            clampLook();
+        }
+    }
     camera.quaternion.setFromEuler(euler);
 
     let speed = 1;
@@ -691,7 +950,7 @@ function frame() {
         }
         to.group.position.z = (1 - e) * -12 * dir;
         setRoomOpacity(to, Math.min(1, e * 1.3));
-        camera.fov += ((innerWidth / innerHeight < .8 ? 78 : 60) + Math.sin(p * Math.PI) * 10 - camera.fov) * .2;
+        camera.fov += (baseFov() * look.zoom + Math.sin(p * Math.PI) * 10 - camera.fov) * .2;
         camera.updateProjectionMatrix();
         speed = 1 + Math.sin(p * Math.PI) * 14;
         if (p >= 1) {
@@ -710,8 +969,22 @@ function frame() {
     }
     pos.needsUpdate = true;
     if (active) {
+        // survol : la photo visée s'avance et son cadre s'illumine
+        let hovered = null;
+        if (hover.over && !look.dragging && !transition && active.clickables.length) {
+            raycaster.setFromCamera(mouse, camera);
+            const h = raycaster.intersectObjects(active.clickables, false)[0];
+            hovered = h ? h.object.parent : null;
+        }
+        if (hovered !== hover.obj) { hover.obj = hovered; ui.canvas.classList.toggle('is-pointing', !!hovered); }
+        if (active.screen) active.screen.material.uniforms.time.value = REDUCED ? 0 : t;
         active.group.children.forEach(c => {
             if (c.userData.float) c.position.y = EYE + (c.userData.baseY ?? (c.userData.baseY = c.position.y - EYE)) + Math.sin(t * .8 + c.userData.float) * .08;
+            if (c.userData.frame) {
+                const h = c.userData.h = (c.userData.h || 0) + ((c === hovered ? 1 : 0) - (c.userData.h || 0)) * .15;
+                c.scale.setScalar(1 + h * .08);
+                c.userData.frame.material.color.lerpColors(FRAME, FRAME_HOT, h);
+            }
         });
         if (active.floor) active.floor.material.uniforms.time.value = t;
     }
@@ -741,7 +1014,7 @@ async function boot() {
         setTimeout(hideHint, 6000);
         ui.next.focus({ preventScroll: true });
     });
-    if (start > 0) { ui.intro.classList.add('is-gone'); ui.intro.hidden = true; go(start, false); }
+    if (start > 0) { ui.intro.classList.add('is-gone'); ui.intro.hidden = true; go(start, false); setTimeout(hideHint, 6000); }
     addEventListener('hashchange', () => {
         const k = STATIONS.findIndex(s => `#${s.id}` === location.hash);
         if (k >= 0) go(k, true);

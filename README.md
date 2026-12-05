@@ -20,7 +20,15 @@ La page [`pages/visite.html`](pages/visite.html) fait entrer le visiteur dans l'
 12. La remise des diplômes
 13. Venir à l'UPL : adresse et carte
 
-On regarde autour de soi en glissant la souris ou le doigt (ou avec les flèches du clavier), on passe d'un lieu à l'autre avec les boutons, et la **visite guidée** enchaîne les lieux toute seule. Des points dorés donnent des informations sur place. Chaque lieu a son adresse (`visite.html#bibliotheque`, `#facultes`, `#venir`…). Un bouton « Visite virtuelle » mène à la visite depuis toutes les pages.
+On regarde autour de soi en glissant la souris ou le doigt : le regard garde son élan quand on lâche, et la scène suit légèrement le curseur. On peut aussi :
+
+- **zoomer** avec la molette, en pinçant l'écran ou avec les boutons + et − ;
+- **bouger son téléphone** pour regarder autour de soi (gyroscope) ;
+- **avancer** en cliquant sur la flèche dorée posée au sol, comme dans une visite de rue ;
+- **ouvrir chaque photo en grand** : elle s'avance et s'illumine au survol, puis on passe d'une photo à l'autre (flèches, clavier ou glissé) ;
+- passer en **plein écran**.
+
+La **visite guidée** enchaîne les lieux toute seule. Des points dorés donnent des informations sur place. Chaque lieu a son adresse (`visite.html#bibliotheque`, `#facultes`, `#venir`…). Un bouton « Visite virtuelle » mène à la visite depuis toutes les pages.
 
 Les images de la visite (`assets/img/visite/`) sont toutes réelles : les photos publiées sur le site officiel et sur le compte Instagram [@officiel_upl](https://www.instagram.com/officiel_upl/) (chapelle, journée d'accueil, travaux pratiques), et des images tirées des vidéos de l'UPL (campus, cours, studio, remise des diplômes). Elles sont copiées dans le projet, car le site d'origine ne permet pas de les charger dans une scène 3D.
 
