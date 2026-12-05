@@ -666,6 +666,29 @@ function initTourLink() {
     a.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/></svg><span>Visite virtuelle</span>';
     a.setAttribute('aria-label', "Visite virtuelle de l'UPL");
     document.body.appendChild(a);
+    // et dans le menu du téléphone, à côté d'« Admissions » et « Portail »
+    document.querySelectorAll('.pt-4.space-y-3').forEach(box => {
+        if (!box.querySelector('a[href*="admission"]') || box.querySelector('.u3d-tour-menu')) return;
+        const m = document.createElement('a');
+        m.className = 'u3d-tour-menu block text-center text-base font-semibold px-4 py-2';
+        m.href = a.href;
+        m.textContent = 'Visite virtuelle 3D';
+        box.prepend(m);
+    });
+    // sur téléphone, il s'efface quand on descend dans la page et revient quand on remonte
+    let lastY = scrollY, ticking = false;
+    addEventListener('scroll', () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+            const y = scrollY;
+            if (Math.abs(y - lastY) > 8) {
+                a.classList.toggle('is-tucked', y > lastY && y > 200);
+                lastY = y;
+            }
+            ticking = false;
+        });
+    }, { passive: true });
 }
 
 /* ---------- démarrage ---------- */

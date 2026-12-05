@@ -255,6 +255,46 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
     .tour-pin .label { max-width: 170px; font-size: .72rem; }
 }
 
+/* ---------- téléphone tenu à l'horizontale (écran bas) ---------- */
+@media (orientation: landscape) and (max-height: 520px) {
+    .tour-top { padding: max(.5rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) .5rem max(1rem, env(safe-area-inset-left)); }
+    .tour-brand img { width: 32px; height: 32px; }
+    .tour-brand strong { font-size: 1rem; }
+    .tour-exit { padding: .4rem .8rem; }
+    /* le panneau devient une colonne étroite à droite : le lieu reste visible */
+    .tour-panel {
+        left: auto; right: max(.6rem, env(safe-area-inset-right)); top: 3.4rem; bottom: 4.3rem; transform: none;
+        width: min(300px, 40vw); max-height: none; padding: .9rem 1rem 1rem;
+    }
+    .tour-panel__toggle {
+        display: block; position: sticky; top: -.9rem; margin: -.9rem auto .4rem; width: 100%; height: 1.4rem;
+    }
+    .tour-panel__toggle::before {
+        content: ''; display: block; width: 40px; height: 4px; margin: .5rem auto 0; border-radius: 999px; background: rgba(255, 255, 255, .35);
+    }
+    .tour-panel.is-collapsed { bottom: auto; max-height: 3.6rem; overflow: hidden; }
+    .tour-kicker { font-size: .62rem; margin-bottom: .3rem; }
+    .tour-panel h1 { font-size: 1.05rem; margin-bottom: .4rem; }
+    .tour-text { font-size: .8rem; line-height: 1.5; margin-bottom: .6rem; }
+    .tour-facts { gap: .4rem; margin-bottom: .7rem; }
+    .tour-link { padding: .55rem .9rem; font-size: .8rem; }
+    .tour-nav { left: max(.6rem, env(safe-area-inset-left)); right: auto; transform: none; bottom: max(.5rem, env(safe-area-inset-bottom)); padding: .3rem; max-width: calc(100vw - min(300px, 40vw) - 2rem); }
+    .tour-btn, .tour-steps button { height: 2.3rem; min-width: 2.3rem; }
+    .tour-steps { flex: 1; max-width: none; }
+    .tour-steps .t { display: none; }
+    .tour-steps .is-current .t { display: inline; }
+    .tour-play span { display: none; }
+    .tour-hint { display: none; }
+    .tour-tip { top: 3.6rem; left: 1rem; right: auto; transform: none; max-width: min(320px, 50vw); }
+    .tour-count { display: none; }
+    /* écran d'accueil : tient dans la hauteur, défile si besoin */
+    .tour-intro { overflow-y: auto; place-items: start center; padding: 1rem 1.5rem; }
+    .tour-intro__inner img { width: 52px; height: 52px; margin-bottom: .6rem; }
+    .tour-intro h1 { font-size: 1.6rem; margin-bottom: .5rem; }
+    .tour-intro p { font-size: .85rem; line-height: 1.5; margin-bottom: 1rem; }
+    .tour-enter { padding: .75rem 1.6rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
 }

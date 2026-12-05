@@ -393,7 +393,7 @@
 .u3d-tour-cta:focus-visible, .u3d-tour-fab:focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
 
 .u3d-tour-fab {
-    position: fixed; left: 1rem; bottom: 1rem; z-index: 60;
+    position: fixed; left: 1rem; bottom: 1rem; z-index: 40;
     display: inline-flex; align-items: center; gap: .5rem;
     padding: .7rem 1.1rem .7rem .9rem; border-radius: 999px;
     font: 700 .85rem/1 Montserrat, system-ui, sans-serif;
@@ -408,3 +408,23 @@
     .u3d-tour-fab span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 }
 @media print { .u3d-tour-fab { display: none; } }
+
+/* ---------- téléphones et tablettes ---------- */
+/* téléphone en portrait : on cadre la façade de l'université, le titre ne cache plus le visage de l'étudiante */
+@media (max-width: 767px) and (orientation: portrait) {
+    #hero .hero-image { object-position: 86% center; }
+}
+/* tablette en portrait : l'étudiante et la façade restent toutes deux visibles */
+@media (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) {
+    #hero .hero-image { object-position: 40% center; }
+}
+/* le bouton flottant se fait discret quand on lit la page sur téléphone */
+@media (max-width: 767px) {
+    .u3d-tour-fab { left: auto; right: .9rem; bottom: calc(.9rem + env(safe-area-inset-bottom)); transition: transform .3s ease, opacity .3s ease; }
+    .u3d-tour-fab.is-tucked { transform: translateY(150%); opacity: 0; pointer-events: none; }
+}
+.u3d-tour-menu { background: #fbbf24; color: #0b1f4d !important; border: 1px solid #fbbf24; }
+.u3d-tour-menu:hover { background: #fcd34d; }
+/* tant que la photo se télécharge (connexion lente), le titre blanc reste lisible sur fond bleu */
+#hero { background-color: #13306b; background-image: radial-gradient(120% 80% at 50% 30%, #1d4391 0%, #0b1f4d 70%); }
+.page-hero, .u3d-hero { background-color: #13306b; }
